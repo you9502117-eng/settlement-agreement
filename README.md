@@ -3,8 +3,8 @@
 유환구님이 보내 주신 영상 「변호사 없이 합의서 쓰는 법」(로이어프렌즈 - 변호사 친구들)을 참고해 만든 **건설공사 회사 간 분쟁 협의·합의서 작성기**입니다.
 입력한 내용은 서버로 전송되지 않으며, 이 브라우저의 로컬 저장소(`localStorage`)에만 남습니다.
 
-- 배포 주소(저장소를 만든 뒤): https://you9502117-eng.github.io/settlement-agreement/
-- 저장소 이름(권장): `you9502117-eng/settlement-agreement`
+- **배포 주소: https://you9502117-eng.github.io/settlement-agreement/** (2026-12-27 배포 완료 · `main`·`gh-pages` 브랜치 동일 커밋 · 서비스 워커 `settlement-agreement-pwa-v1`)
+- 저장소: https://github.com/you9502117-eng/settlement-agreement (공개)
 
 ## 기능
 
@@ -45,20 +45,20 @@
 | `.nojekyll` | GitHub Pages Jekyll 처리 건너뛰기 |
 | `README.md` | 이 문서 |
 
-## GitHub Pages에 올리기 (저장소는 유환구님이 직접 생성)
+## GitHub Pages 배포 현황 (2026-12-27 완료)
 
-GitHub App 토큰으로는 새 저장소 생성·Pages API 활성화가 403으로 막혀 있어, 저장소만 직접 만들어 주시면 바로 푸시할 수 있게 패키지를 준비해 두었습니다.
+GitHub App 토큰으로는 새 저장소 생성·Pages API 활성화가 403으로 막혀, 유환구님이 빈 공개 저장소 `you9502117-eng/settlement-agreement`를 만들어 주셨고 그대로 푸시해 배포했습니다.
 
-1. GitHub에서 빈 **공개(Public)** 저장소 `settlement-agreement`를 만듭니다 (`you9502117-eng/settlement-agreement`, README 추가 안 함).
-2. 이 폴더를 그 저장소에 `main` 브랜치로 푸시하고, 같은 커밋을 `gh-pages` 브랜치로도 푸시합니다.
-   ```bash
-   git init -b main
-   git add -A && git commit -m "합의서_츄즈잇 PWA"
-   git remote add origin https://github.com/you9502117-eng/settlement-agreement.git
-   git push -u origin main
-   git push origin main:gh-pages
-   ```
-3. 저장소 Settings → Pages에서 Source를 `gh-pages` 브랜치 `/ (root)`로 잡거나, 첫 푸시 후 Pages가 자동 활성화되면 `https://you9502117-eng.github.io/settlement-agreement/`로 열립니다.
+- Pages 소스: `gh-pages` 브랜치 `/ (root)` — 첫 푸시로 자동 활성화 (`status: built`)
+- `main`과 `gh-pages` 브랜치는 같은 커밋을 가리킵니다.
+- 고칠 때는 이 폴더에서 커밋한 뒤 두 브랜치를 모두 푸시합니다(GitHub 캐시로 최대 10분 지연 가능).
+  ```bash
+  git add -A && git commit -m "수정 내용"
+  git push origin main
+  git branch -f gh-pages main
+  git push origin gh-pages --force
+  ```
+- `sw.js`의 `CACHE_NAME`을 올리면 설치된 기기의 오프라인 캐시가 새 버전으로 갈립니다.
 
 ## 안드로이드 크롬 홈 화면 추가
 
@@ -76,5 +76,5 @@ ZIP 없이 파일 하나만 쓰려면 `합의서_츄즈잇.html`(오프라인 �
 - 이 도구는 **실무 참고용 합의서 초안 작성기**이며 법률 자문을 대체하지 않습니다. 금액이 크거나 권리관계가 복잡한 분쟁은 서명·날인 전 반드시 변호사 등 법률 전문가의 검토를 받으세요.
 - **HWPX(한글) 파일은 만들지 않습니다.** 인쇄/PDF, Word 호환 `.doc`, `.html` 사본, `.txt` 초안으로 내보냅니다.
 - 미리보기의 A4 쪽수는 화면 기준 근사치이며, 실제 쪽 나눔은 인쇄 결과에 따릅니다.
-- PWA 저장소(`you9502117-eng/settlement-agreement`)는 자동으로 만들 수 없어(403), 유환구님이 직접 생성한 뒤 푸시해야 합니다.
 - 서명 패드·도장 이미지는 이 기기 브라우저에만 저장됩니다. 다른 기기에서 이어 쓰려면 **JSON 백업 → 복원**을 사용하세요.
+- 무료 GitHub Pages는 공개 저장소라서 앱 파일 자체는 누구나 열 수 있습니다. 다만 입력한 회사명·금액·사건번호·서명은 서버로 전송되지 않고 각자 기기의 `localStorage`에만 남으므로, 다른 사람이 URL을 열면 가상 샘플이 보입니다.
