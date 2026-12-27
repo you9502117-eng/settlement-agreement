@@ -324,6 +324,36 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
 /* ── 푸터 ─────────────────────────────────────── */
 .foot{margin-top:14px;text-align:center;font-size:11px;color:var(--dim);line-height:1.6}
 
+/* ── 공동도급 · 공동하도급(복수 당사자) ────────── */
+.joint-badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.joint-badges:empty{display:none}
+.jbadge{font-size:11.5px;padding:5px 10px;min-height:0}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.side-head .sub-h{margin:8px 0 7px}
+.party-list{display:flex;flex-direction:column;gap:10px}
+.party-list .party-card{margin-bottom:0}
+.party-card.joint{border-color:rgba(96,165,250,.42);box-shadow:0 0 0 1px rgba(96,165,250,.12) inset}
+.party-head small{flex:1;min-width:0}
+.party-role{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);background:var(--surface);white-space:nowrap}
+.party-role.rep{color:var(--accent);border-color:rgba(96,165,250,.5);background:rgba(96,165,250,.12)}
+.btn.tiny{padding:4px 8px;font-size:11px;min-height:28px;border-radius:8px}
+.del-party{width:30px;height:30px;border-radius:8px;margin-left:auto;flex:0 0 auto}
+.del-party:hover{color:var(--bad);border-color:rgba(248,113,113,.5)}
+.share-row{display:flex;align-items:center;gap:9px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);max-width:250px}
+.share-row label{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.share-inp{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+.share-inp input{text-align:right;font-variant-numeric:tabular-nums;min-height:36px;padding:7px 9px}
+.share-inp span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.side-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.side-foot .btn:disabled{opacity:.5;cursor:not-allowed}
+.share-sum{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);line-height:1.3}
+.share-sum.ok{color:var(--ok);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+.share-sum.bad{color:var(--bad);border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.liab-box{margin-top:12px;padding:11px 12px;border:1px solid rgba(96,165,250,.35);border-radius:14px;background:rgba(96,165,250,.05)}
+.liab-box .sub-h{margin-top:0}
+.sig-role-tag{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sig-card + .sig-card{margin-top:10px}
+
 /* ── 반응형 ───────────────────────────────────── */
 @media (min-width:1200px){
   .preset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -375,6 +405,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
 .doc-party{display:flex;gap:3mm;padding:1.2mm 0}
 .doc-party + .doc-party{border-top:.4pt dotted #9ca3af}
 .doc-role{flex:0 0 11mm;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800;font-size:10pt;color:#0b1220}
+.doc-role.j{flex:0 0 24mm}
+.doc-role-sub{display:block;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:600;font-size:7.2pt;color:#4b5563;letter-spacing:0;line-height:1.3;margin-top:.2mm;white-space:normal}
 .doc-pl{flex:1;min-width:0}
 .doc-pl .pl-top{font-weight:700;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:10pt;color:#111827}
 .doc-pl .pl-row{display:flex;flex-wrap:wrap;gap:0 4mm;color:#1f2937}
@@ -393,15 +425,21 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
 .sch-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sch-tbl td.l{text-align:left}
 .sch-tbl tr.tot td{font-weight:700;background:#f8fafc}
+.share-tbl .sh-rep{font-size:7pt;font-weight:700;color:#1d4ed8;margin-left:.8mm}
+.sh-note{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:8pt;color:#4b5563;margin:.4mm 0 1.4mm;line-height:1.5}
 .doc-closing{margin:4mm 0 5mm;text-align:center;font-size:10.2pt}
 .doc-date{text-align:center;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:11.5pt;font-weight:700;letter-spacing:.04em;margin:0 0 6mm}
-.sig-tbl{width:100%;border-collapse:separate;border-spacing:2.4mm 0;margin:0 -2.4mm 4mm;table-layout:fixed}
+.sig-tbl{width:100%;border-collapse:separate;border-spacing:2.4mm 2.2mm;margin:-2.2mm -2.4mm 1.8mm;table-layout:fixed}
 .sig-cell{border:.7pt solid #374151;padding:2.6mm 3mm 2.2mm;vertical-align:top;break-inside:avoid;page-break-inside:avoid;height:37mm;position:relative;overflow:hidden}
-.sig-role{display:inline-block;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:8.4pt;font-weight:700;background:#111827;color:#fff;padding:.4mm 2.2mm;border-radius:1mm;margin-bottom:1.4mm}
+.sig-cell-empty{border:0 !important}
+.sig-role-line{margin-bottom:1.4mm;line-height:1.2}
+.sig-role{display:inline-block;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:8.4pt;font-weight:700;background:#111827;color:#fff;padding:.4mm 2.2mm;border-radius:1mm;margin-bottom:0}
+.sig-role-sub{display:inline-block;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:7.8pt;font-weight:700;color:#4b5563;margin-left:1.2mm;vertical-align:1px;white-space:nowrap}
 .sig-co{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800;font-size:10.5pt;margin-bottom:.6mm;color:#0b1220}
 .sig-ceo{font-size:9.5pt;color:#1f2937}
 .sig-ceo .dot{font-size:8.2pt;color:#4b5563;margin-left:1mm}
 .sig-imgs{position:absolute;right:3mm;bottom:2mm;display:flex;align-items:flex-end;gap:1.6mm;pointer-events:none}
+.sig-tbl tr + tr .sig-imgs{bottom:2mm}
 .sig-img{max-height:15mm;max-width:38mm;object-fit:contain}
 .stamp-img{max-height:17mm;max-width:17mm;object-fit:contain}
 .sig-addr{position:absolute;left:3mm;bottom:2mm;right:42mm;font-size:7.6pt;color:#4b5563;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -431,8 +469,10 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
   #printRoot .art-h{break-after:avoid;page-break-after:avoid}
   #printRoot .doc-title,#printRoot .doc-sub{break-after:avoid;page-break-after:avoid}
   #printRoot .sig-cell{break-inside:avoid;page-break-inside:avoid}
+  #printRoot .sig-tbl tr{break-inside:avoid;page-break-inside:avoid}
   #printRoot .sch-tbl tr{break-inside:avoid;page-break-inside:avoid}
   #printRoot .sch-tbl thead{display:table-header-group}
+  #printRoot .share-tbl tr.tot{break-inside:avoid;page-break-inside:avoid}
   #printRoot .doc-acct{break-inside:avoid;page-break-inside:avoid}
   #printRoot .doc-foot{break-inside:avoid;page-break-inside:avoid}
   /* 간인 위치 가이드: Chromium 인쇄에서 position:fixed는 매 페이지 반복 */
@@ -509,34 +549,30 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
       <!-- 02 당사자 -->
       <section class="sec" id="sec-2" data-sec="2">
         <div class="sec-head"><span class="sec-idx">02</span><h2>당사자 정보 — 갑 · 을 (회사 간)</h2><span class="sec-st" id="st-2"></span></div>
-        <p class="sec-desc">입력한 회사 정보는 이 기기에 저장되어 다음 합의서에도 자동으로 채워집니다.</p>
+        <p class="sec-desc">입력한 회사 정보는 이 기기에 저장되어 다음 합의서에도 자동으로 채워집니다. <b>공동도급(갑 복수)·공동하도급(을 복수)</b>이면 각 측에 공동사를 <b>최대 4개사까지</b> 추가하고 대표사와 지분율(%)을 지정하세요.</p>
+        <div class="joint-badges" id="jointBadges"></div>
 
-        <div class="party-card" data-party="A">
-          <div class="party-head"><span class="party-tag">갑</span><small>첫 번째 당사자 회사</small></div>
-          <div class="grid2">
-            <div class="field"><label for="paName">상호 (법인명)<span class="req-dot">*</span></label><input type="text" id="paName" data-k="partyA.name" placeholder="예: (주)○○건설" autocomplete="organization"></div>
-            <div class="field"><label for="paCeo">대표이사<span class="req-dot">*</span></label><input type="text" id="paCeo" data-k="partyA.ceo" placeholder="예: 김○○"></div>
-            <div class="field"><label for="paReg">사업자등록번호<span class="req-dot">*</span></label><input type="text" id="paReg" data-k="partyA.reg" data-fmt="bizno" inputmode="numeric" placeholder="000-00-00000"></div>
-            <div class="field"><label for="paCorp">법인등록번호<span class="opt">선택</span></label><input type="text" id="paCorp" data-k="partyA.corp" data-fmt="corpno" inputmode="numeric" placeholder="000000-0000000"></div>
-            <div class="field col2"><label for="paAddr">본점 주소<span class="opt">권장</span></label><input type="text" id="paAddr" data-k="partyA.addr" placeholder="예: 서울특별시 ○○구 ○○로 100"></div>
-            <div class="field"><label for="paMgr">담당자<span class="opt">선택</span></label><input type="text" id="paMgr" data-k="partyA.mgr" placeholder="예: 이○○ 과장"></div>
-            <div class="field"><label for="paContact">담당자 연락처<span class="opt">선택</span></label><input type="text" id="paContact" data-k="partyA.contact" placeholder="예: 02-000-0000 / lee@example.com"></div>
-            <div class="field col2"><label for="paAgent">법률대리인 · 위임인<span class="opt">선택</span></label><input type="text" id="paAgent" data-k="partyA.agent" placeholder="예: 법무법인 ○○ 변호사 ○○○"></div>
-          </div>
+        <div class="side-head"><div class="sub-h" id="sideTitleA">갑 — 도급사</div></div>
+        <div class="party-list" id="partiesA"></div>
+        <div class="side-foot">
+          <button class="btn small" type="button" data-act="party-add" data-side="a" id="addPartyA">＋ 공동도급사 추가</button>
+          <span class="share-sum hidden" id="shareSumA"></span>
         </div>
 
-        <div class="party-card" data-party="B">
-          <div class="party-head"><span class="party-tag b">을</span><small>두 번째 당사자 회사</small></div>
-          <div class="grid2">
-            <div class="field"><label for="pbName">상호 (법인명)<span class="req-dot">*</span></label><input type="text" id="pbName" data-k="partyB.name" placeholder="예: (주)△△이앤씨" autocomplete="organization"></div>
-            <div class="field"><label for="pbCeo">대표이사<span class="req-dot">*</span></label><input type="text" id="pbCeo" data-k="partyB.ceo" placeholder="예: 박○○"></div>
-            <div class="field"><label for="pbReg">사업자등록번호<span class="req-dot">*</span></label><input type="text" id="pbReg" data-k="partyB.reg" data-fmt="bizno" inputmode="numeric" placeholder="000-00-00000"></div>
-            <div class="field"><label for="pbCorp">법인등록번호<span class="opt">선택</span></label><input type="text" id="pbCorp" data-k="partyB.corp" data-fmt="corpno" inputmode="numeric" placeholder="000000-0000000"></div>
-            <div class="field col2"><label for="pbAddr">본점 주소<span class="opt">권장</span></label><input type="text" id="pbAddr" data-k="partyB.addr" placeholder="예: 경기도 ○○시 ○○로 200"></div>
-            <div class="field"><label for="pbMgr">담당자<span class="opt">선택</span></label><input type="text" id="pbMgr" data-k="partyB.mgr" placeholder="예: 정○○ 대리"></div>
-            <div class="field"><label for="pbContact">담당자 연락처<span class="opt">선택</span></label><input type="text" id="pbContact" data-k="partyB.contact" placeholder="예: 031-000-0000"></div>
-            <div class="field col2"><label for="pbAgent">법률대리인 · 위임인<span class="opt">선택</span></label><input type="text" id="pbAgent" data-k="partyB.agent" placeholder="예: 법무법인 △△ 변호사 ○○○"></div>
+        <div class="side-head"><div class="sub-h" id="sideTitleB">을 — 수급(하도급)사</div></div>
+        <div class="party-list" id="partiesB"></div>
+        <div class="side-foot">
+          <button class="btn small" type="button" data-act="party-add" data-side="b" id="addPartyB">＋ 공동하도급사 추가</button>
+          <span class="share-sum hidden" id="shareSumB"></span>
+        </div>
+
+        <div class="liab-box hidden" id="liabBox">
+          <div class="sub-h">책임 · 분담 방식 <span class="opt" style="font-weight:500;font-size:11px">— 공동도급·공동하도급 시 자동 적용</span></div>
+          <div class="seg" id="liabSeg" role="group" aria-label="책임·분담 방식">
+            <button type="button" data-liab="solidary">연대 책임·권리 (통칭)</button>
+            <button type="button" data-liab="share">지분율 비율 분담 (각 사별)</button>
           </div>
+          <p class="hint" id="liabHint"></p>
         </div>
       </section>
 
@@ -581,6 +617,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
             <button type="button" data-dir="a2b">갑 → 을</button>
             <button type="button" data-dir="offset">상계 · 무상정산</button>
           </div>
+          <p class="hint hidden" id="dirJointHint">공동도급·공동하도급일 때도 지급 방향은 통칭 ‘갑’·‘을’ 기준으로 고릅니다. ‘지분율 비율 분담’을 고르면 제4조에 회사별 분담·수령 금액표가 자동으로 들어갑니다.</p>
         </div>
 
         <div class="grid2" style="margin-top:10px">
@@ -838,7 +875,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
         <div class="sec-head"><span class="sec-idx">07</span><h2>서명 · 날인 · 간인 · 첨부서류</h2><span class="sec-st" id="st-7"></span></div>
         <p class="sec-desc">손글씨 서명 패드에 직접 그리거나, 도장 PNG(투명 배경)를 올려 문서에 미리 넣을 수 있습니다.</p>
 
-        <div class="note-box" style="margin-bottom:11px">
+        <div class="note-box" id="qtyNote" style="margin-bottom:11px">
           <b>2부 작성 · 간인(割印) 필수</b> — 합의서는 똑같이 <b>2부</b>를 만들어 갑과 을이 각 1부씩 보관합니다. 인쇄한 뒤 두 부를 옆면에 겹쳐 <b>간인</b>을 찍어야 페이지를 바꿔치기하는 위·변조를 막을 수 있습니다. 인쇄물 양옆 회색 <b>‘간인’ 위치 가이드</b>에 맞춰 날인하세요.
         </div>
 
@@ -847,65 +884,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
           <input type="date" id="docDate" data-k="date">
         </div>
 
-        <!-- 갑 서명 -->
-        <div class="sig-card" data-sig="a">
-          <div class="sig-head"><span class="party-tag">갑</span><span class="sig-co" id="sigAName">(주)○○건설</span><span class="sig-no" id="sigStatusA">서명·도장 없음</span></div>
-          <div class="sig-cols">
-            <div>
-              <div class="pad-wrap">
-                <canvas id="padA" class="sig-canvas" data-who="a" aria-label="갑 손글씨 서명 패드"></canvas>
-                <div class="pad-ph" id="padPhA">여기에 손가락·마우스로 서명</div>
-              </div>
-              <div class="pad-actions">
-                <button class="btn small ghost" type="button" data-act="pad-undo" data-who="a">↶ 되돌리기</button>
-                <button class="btn small ghost" type="button" data-act="pad-clear" data-who="a">지우기</button>
-              </div>
-            </div>
-            <div class="stamp-box">
-              <div class="stamp-view">
-                <div class="stamp-thumb" id="stampThumbA"><div class="no">도장<br>없음</div></div>
-                <div class="stamp-meta">
-                  <div id="stampMetaA">투명 배경 PNG 권장</div>
-                  <a class="link" href="https://you9502117-eng.github.io/stamp-maker/" target="_blank" rel="noopener" style="font-size:11px">전자도장·서명 생성기에서 만들기</a>
-                </div>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <label class="upload-btn" for="stampA">도장 PNG 올리기<input class="visually-hidden" type="file" id="stampA" data-stamp="a" accept="image/png,image/jpeg,image/webp"></label>
-                <button class="btn small ghost hidden" type="button" data-act="stamp-del" data-who="a" id="stampDelA">도장 삭제</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 을 서명 -->
-        <div class="sig-card" data-sig="b">
-          <div class="sig-head"><span class="party-tag b">을</span><span class="sig-co" id="sigBName">(주)△△이앤씨</span><span class="sig-no" id="sigStatusB">서명·도장 없음</span></div>
-          <div class="sig-cols">
-            <div>
-              <div class="pad-wrap">
-                <canvas id="padB" class="sig-canvas" data-who="b" aria-label="을 손글씨 서명 패드"></canvas>
-                <div class="pad-ph" id="padPhB">여기에 손가락·마우스로 서명</div>
-              </div>
-              <div class="pad-actions">
-                <button class="btn small ghost" type="button" data-act="pad-undo" data-who="b">↶ 되돌리기</button>
-                <button class="btn small ghost" type="button" data-act="pad-clear" data-who="b">지우기</button>
-              </div>
-            </div>
-            <div class="stamp-box">
-              <div class="stamp-view">
-                <div class="stamp-thumb" id="stampThumbB"><div class="no">도장<br>없음</div></div>
-                <div class="stamp-meta">
-                  <div id="stampMetaB">투명 배경 PNG 권장</div>
-                  <a class="link" href="https://you9502117-eng.github.io/stamp-maker/" target="_blank" rel="noopener" style="font-size:11px">전자도장·서명 생성기에서 만들기</a>
-                </div>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <label class="upload-btn" for="stampB">도장 PNG 올리기<input class="visually-hidden" type="file" id="stampB" data-stamp="b" accept="image/png,image/jpeg,image/webp"></label>
-                <button class="btn small ghost hidden" type="button" data-act="stamp-del" data-who="b" id="stampDelB">도장 삭제</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- 당사자별 서명 · 도장 카드 (단독 2장 / 공동도급·공동하도급이면 등록 회사 수만큼 자동 생성) -->
+        <div id="sigCards"></div>
 
         <div class="sub-h">첨부서류 체크</div>
         <div class="attach-grid" id="attachGrid">
@@ -1050,6 +1030,84 @@ function deepMerge(t, s){
 }
 function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
 
+/* ── 공동도급 · 공동하도급(복수 당사자) 도우미 ─────────────── */
+function makeParty(){ return { name:'', reg:'', corp:'', addr:'', ceo:'', mgr:'', contact:'', agent:'', share:0 }; }
+var MAX_PARTIES = 4;
+function partyKey(side, i){ return side + (i === 0 ? '' : String(i + 1)); }
+function sideParties(side){ return side === 'a' ? state.partiesA : state.partiesB; }
+function isJointSide(side){ return sideParties(side).length >= 2; }
+function isJoint(){ return isJointSide('a') || isJointSide('b'); }
+function sideBase(side){ return side === 'a' ? '갑' : '을'; }
+function roleLabel(side, i){ return isJointSide(side) ? (sideBase(side) + (i + 1)) : sideBase(side); }
+function repIdxOf(side){ return side === 'a' ? state.repA : state.repB; }
+function sigKeys(){
+  var out = [];
+  ['a', 'b'].forEach(function(side){ sideParties(side).forEach(function(_, i){ out.push(partyKey(side, i)); }); });
+  return out;
+}
+function whoSideIdx(who){ var side = who.charAt(0); var n = who.length > 1 ? parseInt(who.slice(1), 10) : 1; return { side: side, idx: Math.max(0, (n || 1) - 1) }; }
+function whoLabel(who){ var m = whoSideIdx(who); return roleLabel(m.side, m.idx); }
+function fmtPct(n){ n = Math.round((Number(n) || 0) * 100) / 100; return String(n) + '%'; }
+function shareSum(side){ return sideParties(side).reduce(function(a, p){ return a + (Number(p.share) || 0); }, 0); }
+function shareTag(side, i){
+  if(!isJointSide(side)) return '';
+  var p = sideParties(side)[i] || {};
+  var kind = i === repIdxOf(side) ? '대표사' : '구성원사';
+  return '(' + kind + ' · ' + fmtPct(Number(p.share) || 0) + ')';
+}
+/* 지분율 배분: 대표사가 나머지를 가져가 1원 단수 차이를 보정 */
+function allocateShares(total, shares, repIdx){
+  total = Math.max(0, Math.round(Number(total) || 0));
+  var n = shares.length;
+  if(!n) return [];
+  if(repIdx < 0 || repIdx >= n) repIdx = 0;
+  var amts = []; var used = 0;
+  for(var i = 0; i < n; i++){
+    if(i === repIdx){ amts.push(null); continue; }
+    var a = Math.round(total * (Number(shares[i]) || 0) / 100);
+    amts.push(a); used += a;
+  }
+  amts[repIdx] = total - used;
+  return amts;
+}
+function initSharesEqual(list, repIdx){
+  var n = list.length; if(n < 2) return;
+  var base = Math.floor(100 / n * 10) / 10;
+  list.forEach(function(p, i){ p.share = i === repIdx ? Math.round((100 - base * (n - 1)) * 100) / 100 : base; });
+}
+/* 저장·복원 데이터 정규화(구버전 1:1 데이터도 안전하게 변환) */
+function normalizeState(s){
+  if(!Array.isArray(s.partiesA) || !s.partiesA.length) s.partiesA = [ (s.partyA && typeof s.partyA === 'object') ? s.partyA : makeParty() ];
+  if(!Array.isArray(s.partiesB) || !s.partiesB.length) s.partiesB = [ (s.partyB && typeof s.partyB === 'object') ? s.partyB : makeParty() ];
+  s.partiesA = s.partiesA.slice(0, MAX_PARTIES);
+  s.partiesB = s.partiesB.slice(0, MAX_PARTIES);
+  [s.partiesA, s.partiesB].forEach(function(list){
+    list.forEach(function(p){
+      if(!p || typeof p !== 'object') return;
+      ['name', 'reg', 'corp', 'addr', 'ceo', 'mgr', 'contact', 'agent'].forEach(function(f){ p[f] = p[f] == null ? '' : String(p[f]); });
+      p.share = Math.max(0, Math.min(100, Number(p.share) || 0));
+    });
+  });
+  s.repA = Math.max(0, Math.min(s.partiesA.length - 1, Number(s.repA) || 0));
+  s.repB = Math.max(0, Math.min(s.partiesB.length - 1, Number(s.repB) || 0));
+  s.liability = s.liability === 'share' ? 'share' : 'solidary';
+  if(!s.sig || typeof s.sig !== 'object') s.sig = {};
+  ['a', 'b'].forEach(function(side){
+    var list = side === 'a' ? s.partiesA : s.partiesB;
+    list.forEach(function(_, i){
+      var k = partyKey(side, i);
+      if(!s.sig[k] || typeof s.sig[k] !== 'object') s.sig[k] = { sig:'', stamp:'' };
+      if(s.sig[k].sig == null) s.sig[k].sig = '';
+      if(s.sig[k].stamp == null) s.sig[k].stamp = '';
+    });
+    for(var j = list.length; j < MAX_PARTIES; j++){ delete s.sig[partyKey(side, j)]; }
+  });
+  s.partyA = s.partiesA[0];
+  s.partyB = s.partiesB[0];
+  s.v = 2;
+  return s;
+}
+
 /* ── 한글 금액 변환 ───────────────────────────────────────── */
 function korWords(n){
   n = Math.floor(Math.abs(Number(n) || 0));
@@ -1119,14 +1177,16 @@ var ATTACH_DEFS = [
 
 /* ── 기본 상태 · 가상 샘플 당사자 ─────────────────────────── */
 var SAMPLE_PARTIES = {
-  partyA: { name:'(주)○○건설', reg:'123-45-67890', corp:'110111-1234567', addr:'서울특별시 ○○구 ○○로 100 (○○빌딩 10층)', ceo:'김○○', mgr:'이○○ 과장', contact:'02-000-0000 / lee@example.com', agent:'' },
-  partyB: { name:'(주)△△이앤씨', reg:'234-56-78901', corp:'110111-2345678', addr:'경기도 ○○시 ○○로 200', ceo:'박○○', mgr:'정○○ 대리', contact:'031-000-0000', agent:'' }
+  partyA: { name:'(주)○○건설', reg:'123-45-67890', corp:'110111-1234567', addr:'서울특별시 ○○구 ○○로 100 (○○빌딩 10층)', ceo:'김○○', mgr:'이○○ 과장', contact:'02-000-0000 / lee@example.com', agent:'', share:100 },
+  partyB: { name:'(주)△△이앤씨', reg:'234-56-78901', corp:'110111-2345678', addr:'경기도 ○○시 ○○로 200', ceo:'박○○', mgr:'정○○ 대리', contact:'031-000-0000', agent:'', share:100 }
 };
 function baseState(){
-  return {
-    v: 1, type: 'balance', date: todayISO(),
-    partyA: { name:'', reg:'', corp:'', addr:'', ceo:'', mgr:'', contact:'', agent:'' },
-    partyB: { name:'', reg:'', corp:'', addr:'', ceo:'', mgr:'', contact:'', agent:'' },
+  var s = {
+    v: 2, type: 'balance', date: todayISO(),
+    partiesA: [ makeParty() ],
+    partiesB: [ makeParty() ],
+    repA: 0, repB: 0,
+    liability: 'solidary',
     case: { project:'', contractDate:'', contractAmount:0, refNo:'', background:'', scope:'', mode:'neutral' },
     pay: { direction:'a2b', amount:0, vat:'excl', taxInv:true, taxDate:'', bank:'', account:'', holder:'', payMode:'lump', lumpDate:'', schedule:[] },
     cl: {
@@ -1145,6 +1205,9 @@ function baseState(){
     attach: { corpSeal:true, bizReg:true, poa:false, acct:true, statement:true, notary:false },
     opts: { printDisclaimer:true, printGanin:true }
   };
+  s.partyA = s.partiesA[0];
+  s.partyB = s.partiesB[0];
+  return s;
 }
 
 /* ── 합의서 유형 프리셋 6종 ───────────────────────────────── */
@@ -1236,12 +1299,25 @@ function presetOf(id){ return PRESET_MAP[id] || PRESET_LIST[0]; }
 function buildFromPreset(id, prev){
   var P = presetOf(id);
   var s = baseState();
-  s.partyA = prev ? clone(prev.partyA) : clone(SAMPLE_PARTIES.partyA);
-  s.partyB = prev ? clone(prev.partyB) : clone(SAMPLE_PARTIES.partyB);
-  s.sig = prev ? clone(prev.sig) : { a:{ sig:'', stamp:'' }, b:{ sig:'', stamp:'' } };
-  s.attach = prev ? clone(prev.attach) : s.attach;
-  s.opts = prev ? clone(prev.opts) : s.opts;
-  s.date = prev ? prev.date : todayISO();
+  if(prev){
+    var pa = (Array.isArray(prev.partiesA) && prev.partiesA.length) ? prev.partiesA : [prev.partyA];
+    var pb = (Array.isArray(prev.partiesB) && prev.partiesB.length) ? prev.partiesB : [prev.partyB];
+    s.partiesA = clone(pa).map(function(p){ var q = makeParty(); deepMerge(q, p || {}); return q; });
+    s.partiesB = clone(pb).map(function(p){ var q = makeParty(); deepMerge(q, p || {}); return q; });
+    s.repA = Number(prev.repA) || 0;
+    s.repB = Number(prev.repB) || 0;
+    s.liability = prev.liability === 'share' ? 'share' : 'solidary';
+    s.sig = clone(prev.sig || {});
+    s.attach = clone(prev.attach);
+    s.opts = clone(prev.opts);
+    s.date = prev.date;
+  } else {
+    var sa = makeParty(); deepMerge(sa, clone(SAMPLE_PARTIES.partyA)); s.partiesA = [sa];
+    var sb = makeParty(); deepMerge(sb, clone(SAMPLE_PARTIES.partyB)); s.partiesB = [sb];
+    s.sig = { a:{ sig:'', stamp:'' }, b:{ sig:'', stamp:'' } };
+  }
+  s.partyA = s.partiesA[0];
+  s.partyB = s.partiesB[0];
   s.type = P.id;
   deepMerge(s.case, clone(P.patch.case));
   deepMerge(s.pay, clone(P.patch.pay));
@@ -1249,7 +1325,7 @@ function buildFromPreset(id, prev){
   s.customs = (P.patch.customs || []).map(function(c, i){ return { id: 'c' + Date.now().toString(36) + i, text: c.text }; });
   var dir = s.pay.direction;
   s.pay.holder = dir === 'b2a' ? s.partyA.name : (dir === 'a2b' ? s.partyB.name : '');
-  return s;
+  return normalizeState(s);
 }
 
 var state = null;
@@ -1262,9 +1338,9 @@ function loadState(){
   if(raw && typeof raw === 'object'){
     var base = buildFromPreset(PRESET_MAP[raw.type] ? raw.type : 'balance', null);
     deepMerge(base, raw);
-    s = base;
+    s = normalizeState(base);
   }
-  return s;
+  return normalizeState(s);
 }
 var saveTimer = null;
 function scheduleSave(){
@@ -1276,7 +1352,7 @@ function saveNow(){
   saveTimer = null;
   try {
     localStorage.setItem(K_DOC, JSON.stringify(state));
-    localStorage.setItem(K_PARTIES, JSON.stringify({ partyA: state.partyA, partyB: state.partyB }));
+    localStorage.setItem(K_PARTIES, JSON.stringify({ partyA: state.partyA, partyB: state.partyB, partiesA: state.partiesA, partiesB: state.partiesB, repA: state.repA, repB: state.repB }));
     var t = new Date();
     var el = $('#savedText'); if(el) el.textContent = '자동 저장됨 ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes());
     var dot = $('#savedDot'); if(dot) dot.style.background = 'var(--ok)';
@@ -1301,10 +1377,33 @@ function partyModel(p){
   };
 }
 
+/* 한 측(갑/을)의 모든 회사를 문서 모델로 만든다 */
+function modelParties(side){
+  var list = sideParties(side);
+  var joint = list.length >= 2;
+  var rep = repIdxOf(side);
+  return list.map(function(p, i){
+    var pm = partyModel(p);
+    var sh = joint ? (Number(p.share) || 0) : 100;
+    var kind = joint ? (i === rep ? '대표사' : '구성원사') : '';
+    return {
+      side: side, idx: i, who: partyKey(side, i),
+      role: roleLabel(side, i), kind: kind, isRep: i === rep, joint: joint, share: sh,
+      tag: joint ? ('(' + kind + ' · ' + fmtPct(sh) + ')') : '',
+      name: pm.name, reg: pm.reg, corp: pm.corp, addr: pm.addr, ceo: pm.ceo, mgr: pm.mgr, contact: pm.contact, agent: pm.agent
+    };
+  });
+}
+
 function buildModel(){
   var S = state, C = S.case, P = S.pay, K = S.cl;
   var neutral = C.mode !== 'fact';
-  var A = partyModel(S.partyA), B = partyModel(S.partyB);
+  var PA = modelParties('a'), PB = modelParties('b');
+  var A = PA[0], B = PB[0];
+  var jointA = PA.length >= 2, jointB = PB.length >= 2;
+  var joint = jointA || jointB;
+  var liab = (S.liability === 'share' && joint) ? 'share' : 'solidary';
+  var shareMode = liab === 'share';
   var project = (C.project || '').trim() || '○○ 공사';
   var amtKR = korAmount(P.amount) || '일금 ○○○ 원정';
   var arts = [];
@@ -1313,8 +1412,18 @@ function buildModel(){
     if(its.length) arts.push({ title: title, items: its });
   }
 
-  /* 제1조 목적 */
-  add('목적', [ '이 합의서는 갑과 을 사이의 「' + project + '」과 관련한 분쟁을 원만히 해결하고, 합의 대상에 관한 권리·의무를 명확히 하는 것을 목적으로 한다.' ]);
+  /* 제1조 목적 (+ 공동도급·공동하도급 책임·분담 방식) */
+  var it1 = [ '이 합의서는 갑과 을 사이의 「' + project + '」과 관련한 분쟁을 원만히 해결하고, 합의 대상에 관한 권리·의무를 명확히 하는 것을 목적으로 한다.' ];
+  function jointClause(list, word){
+    if(list.length < 2) return null;
+    var roles = list.map(function(x){ return x.role; }).join(', ');
+    var pcts = list.map(function(x){ return x.role + ' ' + fmtPct(x.share); }).join(', ');
+    if(shareMode) return roles + '는 ' + word + '로서 본 합의서상의 권리·의무를 각자의 지분율(' + pcts + ')에 따라 행사·부담한다.';
+    return roles + '는 ' + word + '로서 본 합의서상의 권리·의무를 연대하여 행사·부담한다.';
+  }
+  var jcA = jointClause(PA, '공동도급사'); if(jcA) it1.push(jcA);
+  var jcB = jointClause(PB, '공동하도급사'); if(jcB) it1.push(jcB);
+  add('목적', it1);
 
   /* 제2조 합의 배경 및 경위 */
   var it2 = [];
@@ -1337,10 +1446,45 @@ function buildModel(){
   /* 제4조 합의금 및 지급 방법 */
   var it4 = [];
   var offset = P.direction === 'offset';
+  function shareBlock(list, side, total, kind){
+    var shares = list.map(function(x){ return x.share; });
+    var rep = repIdxOf(side);
+    var amts = allocateShares(total, shares, rep);
+    var rows = list.map(function(x, i){
+      return { role: x.role, co: x.name, kind: x.kind, isRep: x.isRep, pct: x.share, pctTxt: fmtPct(x.share), amount: amts[i] };
+    });
+    var sumPct = shares.reduce(function(a, b){ return a + b; }, 0);
+    var repRole = rows[rep].role;
+    var exactRep = Math.round(total * shares[rep] / 100);
+    var diff = amts[rep] - exactRep;
+    var word = kind === 'pay' ? '분담' : '수령';
+    var sumOk = Math.abs(sumPct - 100) < 0.01;
+    var noteTxt;
+    if(!sumOk){
+      noteTxt = '※ 지분율 합계가 ' + fmtPct(sumPct) + '입니다(100%가 아님) — 지분율을 100%로 맞춘 뒤 ' + word + ' 금액을 확인하세요.';
+    } else if(diff !== 0){
+      noteTxt = '※ 반올림에 따른 단수 차이 ' + fmtNum(Math.abs(diff)) + '원은 대표사(' + repRole + ')의 ' + word + ' 금액에서 보정하였다.';
+    } else {
+      noteTxt = '※ 1원 미만의 단수 차이가 발생하는 경우에는 대표사(' + repRole + ')의 ' + word + ' 금액에서 보정한다.';
+    }
+    var roles = list.map(function(x){ return x.role; }).join(', ');
+    var lead = kind === 'pay'
+      ? roles + '는 위 합의금을 각자의 지분율에 따라 다음과 같이 분담하여 지급한다.'
+      : roles + '는 위 합의금을 각자의 지분율에 따라 다음과 같이 수령한다.';
+    return { type:'share', kind: kind, lead: lead, rows: rows, sumPct: sumPct, total: total, note: noteTxt, colTitle: kind === 'pay' ? '분담 금액(원)' : '수령 금액(원)' };
+  }
   if(offset){
     it4.push(Number(P.amount) > 0
       ? '갑과 을은 본 건과 관련한 상호 간의 채권·채무를 대등액에서 상계하여 정산하기로 하며, 별도의 금전 지급은 하지 아니한다. (정산 기준 금액: ' + amtKR + ')'
       : '갑과 을은 본 건과 관련한 상호 간의 채권·채무를 대등액에서 상계(또는 금전 지급 없이 정산)하기로 하며, 별도의 금전 지급은 하지 아니한다.');
+    if(shareMode){
+      [PA, PB].forEach(function(list){
+        if(list.length < 2) return;
+        var roles = list.map(function(x){ return x.role; }).join(', ');
+        var pcts = list.map(function(x){ return x.role + ' ' + fmtPct(x.share); }).join(', ');
+        it4.push(roles + '는 위 상계·정산에 따른 권리·의무를 각자의 지분율(' + pcts + ')에 따라 분담한다.');
+      });
+    }
     it4.push(neutral
       ? '위 정산은 원만한 분쟁 해결과 도의적 측면에서 이행하기로 한다.'
       : '위 정산은 확인된 사실관계에 기초하여 이행하기로 한다.');
@@ -1349,6 +1493,14 @@ function buildModel(){
     var payer = P.direction === 'b2a' ? '을' : '갑';
     var payee = P.direction === 'b2a' ? '갑' : '을';
     it4.push(payer + '은 ' + payee + '에게 합의금으로 ' + amtKR + '을 지급한다.');
+    if(shareMode && Number(P.amount) > 0){
+      var payerSide = P.direction === 'b2a' ? 'b' : 'a';
+      var payeeSide = payerSide === 'a' ? 'b' : 'a';
+      var L1 = payerSide === 'a' ? PA : PB;
+      var L2 = payeeSide === 'a' ? PA : PB;
+      if(L1.length >= 2) it4.push(shareBlock(L1, payerSide, Number(P.amount) || 0, 'pay'));
+      if(L2.length >= 2) it4.push(shareBlock(L2, payeeSide, Number(P.amount) || 0, 'recv'));
+    }
     it4.push(neutral
       ? '위 합의금은 원만한 분쟁 해결과 도의적 측면에서 지급·수령하기로 한다.'
       : '위 합의금은 확인된 사실관계에 기초한 정산금으로 지급·수령하기로 한다.');
@@ -1448,8 +1600,8 @@ function buildModel(){
 
   /* 기타 */
   add('기타', [
-    '이 합의서에 정하지 아니한 사항은 갑과 을이 상호 협의하여 정한다.',
-    '본 합의서는 갑과 을이 서명·날인한 날부터 효력을 발생한다.',
+    joint ? '이 합의서에 정하지 아니한 사항은 갑 및 을(각 사 포함)이 상호 협의하여 정한다.' : '이 합의서에 정하지 아니한 사항은 갑과 을이 상호 협의하여 정한다.',
+    joint ? '본 합의서는 각 사가 서명·날인한 날부터 효력을 발생한다.' : '본 합의서는 갑과 을이 서명·날인한 날부터 효력을 발생한다.',
     '본 합의서의 일부 조항이 무효 또는 취소되더라도 나머지 조항의 효력에는 영향을 미치지 아니한다.'
   ]);
 
@@ -1458,20 +1610,38 @@ function buildModel(){
     ? '※ 본 문서는 실무 참고용 합의서 초안입니다. 금액이 크거나 권리관계가 복잡한 분쟁은 서명·날인 전 반드시 법률 전문가(변호사)의 검토를 받으세요.'
     : '';
 
+  var nParties = PA.length + PB.length;
+  var jointAll = nParties > 2;
+  function preSide(base, list){
+    if(list.length < 2) return base + '(이하 "' + base + '"이라 한다)';
+    return list.map(function(x){ return x.role; }).join(', ') + '(이하 통칭하여 "' + base + '"이라 한다)';
+  }
+  var preamble = preSide('갑', PA) + '과 ' + preSide('을', PB) + '은 「' + project + '」과 관련하여 ' + (neutral ? '원만한 해결과 도의적 측면에서' : '확인된 사실관계에 따라') + ' 다음과 같이 합의한다.';
+  var closing = jointAll
+    ? '이 합의서가 성립되었음을 증명하기 위하여 본 합의서 ' + nParties + '부를 작성하여 각 사가 기명·날인(및 간인)한 후 각 1부씩 보관한다.'
+    : '이 합의서가 성립되었음을 증명하기 위하여 본 합의서 2부를 작성하고, 갑과 을이 각각 서명·날인한 후 각 1부씩 보관한다.';
+  var sigList = PA.concat(PB).map(function(x){
+    var sg = S.sig[x.who] || {};
+    return { role: x.role, tag: x.tag, isJoint: x.joint, name: x.name, ceo: x.ceo, addr: x.addr, sig: sg.sig || '', stamp: sg.stamp || '' };
+  });
   return {
     typeTitle: presetOf(S.type).title,
     neutral: neutral,
     project: project,
     amtKR: amtKR,
-    preamble: '갑(이하 "갑"이라 한다)과 을(이하 "을"이라 한다)은 「' + project + '」과 관련하여 ' + (neutral ? '원만한 해결과 도의적 측면에서' : '확인된 사실관계에 따라') + ' 다음과 같이 합의한다.',
-    A: A, B: B, arts: arts,
-    closing: '이 합의서가 성립되었음을 증명하기 위하여 본 합의서 2부를 작성하고, 갑과 을이 각각 서명·날인한 후 각 1부씩 보관한다.',
+    preamble: preamble,
+    A: A, B: B,
+    partiesA: PA, partiesB: PB, jointA: jointA, jointB: jointB, joint: joint, jointAll: jointAll,
+    liability: liab, shareMode: shareMode, nParties: nParties,
+    arts: arts,
+    closing: closing,
     dateStr: fmtDate(S.date) || '○년 ○월 ○일',
-    sigA: { role:'갑', name:A.name, ceo:A.ceo, addr:A.addr, sig:S.sig.a.sig || '', stamp:S.sig.a.stamp || '' },
-    sigB: { role:'을', name:B.name, ceo:B.ceo, addr:B.addr, sig:S.sig.b.sig || '', stamp:S.sig.b.stamp || '' },
+    sigList: sigList, sigA: sigList[0], sigB: sigList[PA.length],
     attachNames: attachNames,
     disclaimer: disclaimer,
-    note: '※ 이 합의서는 2부를 작성하여 갑과 을이 각 1부씩 보관하며, 인쇄 후 양옆면에 간인(割印)을 날인합니다.'
+    note: jointAll
+      ? ('※ 이 합의서는 ' + nParties + '부를 작성하여 각 사가 1부씩 보관하며, 인쇄 후 양옆면에 간인(割印)을 날인합니다.')
+      : '※ 이 합의서는 2부를 작성하여 갑과 을이 각 1부씩 보관하며, 인쇄 후 양옆면에 간인(割印)을 날인합니다.'
   };
 }
 
@@ -1489,13 +1659,19 @@ function modelToHTML(M){
         }).join('');
         return '<div class="it"><span class="ord">' + o_ + '</span><div class="tx"><div>' + esc(o.lead) + '</div><table class="sch-tbl"><thead><tr><th>차수</th><th>지급일</th><th>금액(원)</th><th>비고</th></tr></thead><tbody>' + trs + '<tr class="tot"><td colspan="2">합계</td><td class="num">' + fmtNum(o.total) + '</td><td></td></tr></tbody></table></div></div>';
       }
+      if(o.type === 'share'){
+        var trsS = (o.rows || []).map(function(r){
+          return '<tr' + (r.isRep ? ' class="rep-row"' : '') + '><td>' + esc(r.role) + '</td><td>' + esc(r.kind) + '</td><td class="num">' + esc(r.pctTxt) + '</td><td class="num">' + fmtNum(r.amount) + '</td></tr>';
+        }).join('');
+        return '<div class="it"><span class="ord">' + o_ + '</span><div class="tx"><div>' + esc(o.lead) + '</div><table class="sch-tbl share-tbl"><thead><tr><th>당사자</th><th>구분</th><th>지분율</th><th>' + esc(o.colTitle) + '</th></tr></thead><tbody>' + trsS + '<tr class="tot"><td colspan="2">합계</td><td class="num">' + esc(fmtPct(o.sumPct)) + '</td><td class="num">' + fmtNum(o.total) + '</td></tr></tbody></table><div class="sh-note">' + esc(o.note) + '</div></div></div>';
+      }
     }
     return '<div class="it"><span class="ord">' + o_ + '</span><div class="tx">' + esc(String(o)).replace(/\n/g, '<br>') + '</div></div>';
   }
   var artsHtml = M.arts.map(function(a, i){
     return '<section class="art"><h3 class="art-h">제' + (i + 1) + '조 (' + esc(a.title) + ')</h3>' + a.items.map(itemHTML).join('') + '</section>';
   }).join('');
-  function partyHtml(role, p){
+  function partyHtml(p){
     var rows = [];
     rows.push('<span><span class="k">사업자등록번호</span> ' + esc(p.reg) + '</span>');
     if(p.corp) rows.push('<span><span class="k">법인등록번호</span> ' + esc(p.corp) + '</span>');
@@ -1503,26 +1679,36 @@ function modelToHTML(M){
     rows.push('<span><span class="k">대표이사</span> ' + esc(p.ceo) + '</span>');
     if(p.mgr || p.contact) rows.push('<span><span class="k">담당자</span> ' + esc(p.mgr) + (p.contact ? ' (' + esc(p.contact) + ')' : '') + '</span>');
     if(p.agent) rows.push('<span><span class="k">법률대리인</span> ' + esc(p.agent) + '</span>');
-    return '<div class="doc-party"><div class="doc-role">' + role + '</div><div class="doc-pl"><div class="pl-top">' + esc(p.name) + '</div><div class="pl-row">' + rows.join('') + '</div></div></div>';
+    var roleHtml = esc(p.role) + (p.joint ? '<span class="doc-role-sub">' + esc(p.tag) + '</span>' : '');
+    return '<div class="doc-party"><div class="doc-role' + (p.joint ? ' j' : '') + '">' + roleHtml + '</div><div class="doc-pl"><div class="pl-top">' + esc(p.name) + '</div><div class="pl-row">' + rows.join('') + '</div></div></div>';
   }
   function sigCell(s){
     var imgs = '';
-    if(s.sig) imgs += '<img class="sig-img" src="' + s.sig + '" alt="' + s.role + ' 서명">';
-    if(s.stamp) imgs += '<img class="stamp-img" src="' + s.stamp + '" alt="' + s.role + ' 도장">';
+    if(s.sig) imgs += '<img class="sig-img" src="' + s.sig + '" alt="' + esc(s.role) + ' 서명">';
+    if(s.stamp) imgs += '<img class="stamp-img" src="' + s.stamp + '" alt="' + esc(s.role) + ' 도장">';
     if(!s.sig && !s.stamp) imgs = '<div class="sig-empty"></div>';
-    return '<td class="sig-cell"><div class="sig-role">' + s.role + '</div><div class="sig-co">' + esc(s.name) + '</div><div class="sig-ceo">대표이사 ' + esc(s.ceo) + ' <span class="dot">(서명 또는 날인)</span></div><div class="sig-imgs">' + imgs + '</div>' + (s.addr ? '<div class="sig-addr">' + esc(s.addr) + '</div>' : '') + '</td>';
+    var roleHtml = '<div class="sig-role">' + esc(s.role) + '</div>' + (s.isJoint ? ' <span class="sig-role-sub">' + esc(s.tag) + '</span>' : '');
+    return '<td class="sig-cell"><div class="sig-role-line">' + roleHtml + '</div><div class="sig-co">' + esc(s.name) + '</div><div class="sig-ceo">대표이사 ' + esc(s.ceo) + ' <span class="dot">(서명 또는 날인)</span></div><div class="sig-imgs">' + imgs + '</div>' + (s.addr ? '<div class="sig-addr">' + esc(s.addr) + '</div>' : '') + '</td>';
   }
   var attachHtml = M.attachNames.length ? '<h4>첨부서류</h4><ul class="attach">' + M.attachNames.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '';
   var disHtml = M.disclaimer ? '<div class="doc-disclaim">' + esc(M.disclaimer) + '</div>' : '';
+  var allParties = M.partiesA.concat(M.partiesB);
+  var sigs = M.sigList || [M.sigA, M.sigB];
+  var sigRowsHtml = '';
+  for(var si = 0; si < sigs.length; si += 2){
+    var c1 = sigCell(sigs[si]);
+    var c2 = sigs[si + 1] ? sigCell(sigs[si + 1]) : '<td class="sig-cell sig-cell-empty" aria-hidden="true"></td>';
+    sigRowsHtml += '<tr>' + c1 + c2 + '</tr>';
+  }
   return '' +
     '<div class="doc-title">합 의 서</div>' +
     '<div class="doc-sub">' + esc(M.typeTitle) + '</div>' +
-    '<section class="doc-parties">' + partyHtml('갑', M.A) + partyHtml('을', M.B) + '</section>' +
+    '<section class="doc-parties">' + allParties.map(partyHtml).join('') + '</section>' +
     '<p class="doc-preamble">' + esc(M.preamble) + '</p>' +
     '<div class="arts">' + artsHtml + '</div>' +
     '<p class="doc-closing">' + esc(M.closing) + '</p>' +
     '<p class="doc-date">' + esc(M.dateStr) + '</p>' +
-    '<table class="sig-tbl"><tbody><tr>' + sigCell(M.sigA) + sigCell(M.sigB) + '</tr></tbody></table>' +
+    '<table class="sig-tbl"><tbody>' + sigRowsHtml + '</tbody></table>' +
     '<div class="doc-foot">' + attachHtml + disHtml + '<div class="doc-note">' + esc(M.note) + '</div></div>';
 }
 
@@ -1532,12 +1718,12 @@ function modelToText(M){
   L.push('[' + M.typeTitle + ']');
   L.push('');
   L.push('[당사자]');
-  L.push('갑: ' + M.A.name + ' (사업자등록번호 ' + M.A.reg + (M.A.corp ? ', 법인등록번호 ' + M.A.corp : '') + ')');
-  if(M.A.addr) L.push('    본점: ' + M.A.addr);
-  L.push('    대표이사: ' + M.A.ceo + (M.A.mgr || M.A.contact ? ' / 담당자: ' + M.A.mgr + (M.A.contact ? ' (' + M.A.contact + ')' : '') : '') + (M.A.agent ? ' / 법률대리인: ' + M.A.agent : ''));
-  L.push('을: ' + M.B.name + ' (사업자등록번호 ' + M.B.reg + (M.B.corp ? ', 법인등록번호 ' + M.B.corp : '') + ')');
-  if(M.B.addr) L.push('    본점: ' + M.B.addr);
-  L.push('    대표이사: ' + M.B.ceo + (M.B.mgr || M.B.contact ? ' / 담당자: ' + M.B.mgr + (M.B.contact ? ' (' + M.B.contact + ')' : '') : '') + (M.B.agent ? ' / 법률대리인: ' + M.B.agent : ''));
+  var allP = M.partiesA.concat(M.partiesB);
+  allP.forEach(function(p){
+    L.push(p.role + (p.joint ? ' ' + p.tag : '') + ': ' + p.name + ' (사업자등록번호 ' + p.reg + (p.corp ? ', 법인등록번호 ' + p.corp : '') + ')');
+    if(p.addr) L.push('    본점: ' + p.addr);
+    L.push('    대표이사: ' + p.ceo + (p.mgr || p.contact ? ' / 담당자: ' + p.mgr + (p.contact ? ' (' + p.contact + ')' : '') : '') + (p.agent ? ' / 법률대리인: ' + p.agent : ''));
+  });
   L.push('');
   L.push(M.preamble);
   L.push('');
@@ -1552,6 +1738,12 @@ function modelToText(M){
           L.push(o_ + ' ' + o.lead);
           (o.rows || []).forEach(function(r){ L.push('    ' + r.no + ' | ' + r.date + ' | ' + fmtNum(r.amount) + '원 | ' + r.memo); });
           L.push('    합계 | ' + fmtNum(o.total) + '원');
+        } else if(o.type === 'share'){
+          L.push(o_ + ' ' + o.lead);
+          L.push('    당사자 | 구분 | 지분율 | ' + o.colTitle);
+          (o.rows || []).forEach(function(r){ L.push('    ' + r.role + ' | ' + r.kind + ' | ' + r.pctTxt + ' | ' + fmtNum(r.amount) + '원'); });
+          L.push('    합계 | | ' + fmtPct(o.sumPct) + ' | ' + fmtNum(o.total) + '원');
+          L.push('    ' + o.note);
         }
       } else {
         L.push(o_ + ' ' + String(o).replace(/\n/g, ' '));
@@ -1563,8 +1755,9 @@ function modelToText(M){
   L.push('');
   L.push(M.dateStr);
   L.push('');
-  L.push('[서명·날인] 갑: ' + M.sigA.name + ' 대표이사 ' + M.sigA.ceo + (M.sigA.sig ? ' (서명 있음)' : '') + (M.sigA.stamp ? ' (도장 있음)' : ''));
-  L.push('[서명·날인] 을: ' + M.sigB.name + ' 대표이사 ' + M.sigB.ceo + (M.sigB.sig ? ' (서명 있음)' : '') + (M.sigB.stamp ? ' (도장 있음)' : ''));
+  (M.sigList || [M.sigA, M.sigB]).forEach(function(s){
+    L.push('[서명·날인] ' + s.role + (s.isJoint ? ' ' + s.tag : '') + ': ' + s.name + ' 대표이사 ' + s.ceo + (s.sig ? ' (서명 있음)' : '') + (s.stamp ? ' (도장 있음)' : ''));
+  });
   if(M.attachNames.length){ L.push(''); L.push('[첨부서류] ' + M.attachNames.join(', ')); }
   if(M.disclaimer){ L.push(''); L.push(M.disclaimer); }
   L.push(M.note);
@@ -1601,21 +1794,41 @@ function renderDocOnly(){
 /* ── 누락 점검 ────────────────────────────────────────────── */
 var lastChecks = [];
 function runChecks(){
-  var S = state, K = S.cl, P = S.pay, C = S.case, A = S.partyA, B = S.partyB;
+  var S = state, K = S.cl, P = S.pay, C = S.case;
   var out = [];
   function add(id, sec, level, ok, label, fixMsg, focus, okMsg){
     out.push({ id:id, sec:sec, level:level, ok:!!ok, label:label, detail: ok ? (okMsg || '') : (fixMsg || ''), focus: focus || '' });
   }
   var offset = P.direction === 'offset';
 
-  add('a-name', 2, 'req', (A.name || '').trim(), '갑 상호', '갑 회사명을 입력하세요', '#paName');
-  add('a-ceo', 2, 'req', (A.ceo || '').trim(), '갑 대표이사', '대표이사 성명을 입력하세요', '#paCeo');
-  add('a-reg', 2, 'req', validBiz(A.reg), '갑 사업자등록번호', '10자리(000-00-00000) 형식으로 입력하세요', '#paReg');
-  add('a-addr', 2, 'rec', (A.addr || '').trim(), '갑 본점 주소', '계약서·소송에서 주소가 쓰입니다', '#paAddr');
-  add('b-name', 2, 'req', (B.name || '').trim(), '을 상호', '을 회사명을 입력하세요', '#pbName');
-  add('b-ceo', 2, 'req', (B.ceo || '').trim(), '을 대표이사', '대표이사 성명을 입력하세요', '#pbCeo');
-  add('b-reg', 2, 'req', validBiz(B.reg), '을 사업자등록번호', '10자리(000-00-00000) 형식으로 입력하세요', '#pbReg');
-  add('b-addr', 2, 'rec', (B.addr || '').trim(), '을 본점 주소', '계약서·소송에서 주소가 쓰입니다', '#pbAddr');
+  /* 당사자별 필수 항목 + 공동도급·공동하도급 지분율 합계 검산 */
+  ['a', 'b'].forEach(function(side){
+    var base = sideBase(side);
+    var list = sideParties(side);
+    var pfx = side === 'a' ? 'pa' : 'pb';
+    var suffix = function(i){ return i === 0 ? '' : String(i + 1); };
+    list.forEach(function(p, i){
+      var role = roleLabel(side, i);
+      var sfx = suffix(i);
+      var idb = side + sfx;
+      add(idb + '-name', 2, 'req', (p.name || '').trim(), role + ' 상호', role + ' 회사명을 입력하세요', '#' + pfx + sfx + 'Name');
+      add(idb + '-ceo', 2, 'req', (p.ceo || '').trim(), role + ' 대표이사', '대표이사 성명을 입력하세요', '#' + pfx + sfx + 'Ceo');
+      add(idb + '-reg', 2, 'req', validBiz(p.reg), role + ' 사업자등록번호', '10자리(000-00-00000) 형식으로 입력하세요', '#' + pfx + sfx + 'Reg');
+      add(idb + '-addr', 2, 'rec', (p.addr || '').trim(), role + ' 본점 주소', '계약서·소송에서 주소가 쓰입니다', '#' + pfx + sfx + 'Addr');
+    });
+    if(list.length >= 2){
+      var shares = list.map(function(p){ return Number(p.share) || 0; });
+      var sum = shares.reduce(function(a, b){ return a + b; }, 0);
+      var zeroIdx = -1;
+      for(var zi = 0; zi < shares.length; zi++){ if(shares[zi] <= 0){ zeroIdx = zi; break; } }
+      var okShare = Math.abs(sum - 100) < 0.01 && zeroIdx < 0;
+      var msgShare = zeroIdx >= 0
+        ? (roleLabel(side, zeroIdx) + ' 지분율을 입력하세요 (현재 합계 ' + fmtPct(sum) + ')')
+        : ('지분율 합계 ' + fmtPct(sum) + ' — 100%로 맞춰 주세요');
+      var focusIdx = zeroIdx >= 0 ? zeroIdx : 0;
+      add(side + '-share', 2, 'req', okShare, base + ' 지분율 합계 100%', msgShare, '#' + pfx + suffix(focusIdx) + 'Share', '지분율 합계 100% ✓');
+    }
+  });
 
   add('project', 3, 'req', (C.project || '').trim(), '공사명(사건명)', '어떤 공사·사건인지 입력하세요', '#cProject');
   add('cdate', 3, 'rec', C.contractDate, '계약일', '도급계약 체결일을 적으면 경위가 분명해집니다', '#cContractDate');
@@ -1667,15 +1880,63 @@ function runChecks(){
   }
 
   add('doc-date', 7, 'req', S.date, '합의서 작성일', '작성일을 정하세요', '#docDate');
-  add('sig-a', 7, 'rec', !!(S.sig.a.sig || S.sig.a.stamp), '갑 서명 또는 도장', '인쇄 후 직접 날인하거나, 서명 패드·도장 PNG로 미리 넣을 수 있습니다', '#padA');
-  add('sig-b', 7, 'rec', !!(S.sig.b.sig || S.sig.b.stamp), '을 서명 또는 도장', '인쇄 후 직접 날인하거나, 서명 패드·도장 PNG로 미리 넣을 수 있습니다', '#padB');
+  sigKeys().forEach(function(who){
+    var sg2 = S.sig[who] || { sig:'', stamp:'' };
+    var label = whoLabel(who) + ' 서명 또는 도장';
+    add('sig-' + who, 7, 'rec', !!(sg2.sig || sg2.stamp), label, '인쇄 후 직접 날인하거나, 서명 패드·도장 PNG로 미리 넣을 수 있습니다', '#pad' + who.toUpperCase());
+  });
   var anyAttach = Object.keys(S.attach).some(function(k){ return !!S.attach[k]; });
   add('attach', 7, 'rec', anyAttach, '첨부서류', '법인인감증명서·사업자등록증 등 첨부할 서류를 골라 주세요', '#attachGrid');
 
   return out;
 }
 
-function updateChecks(){
+/* 점검 목록은 버튼을 새로 갈아끼우지 않고 제자리에서 갱신한다.
+   (입력칸 blur→change로 목록이 다시 그려지면 사용자의 클릭이 먹히지 않는 문제 방지)
+   순서 재배치는 클릭이 끝난 뒤로 미룬다. */
+var chkOrderTimer = null;
+function paintCheckList(order, reorder){
+  var list = $('#checkList'); if(!list) return;
+  var cur = $$('.chk-item', list);
+  var map = {};
+  cur.forEach(function(b){ map[b.dataset.chk] = b; });
+  var wanted = {};
+  var nodes = order.map(function(c){
+    var btn = map[c.id];
+    if(!btn){
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.chk = c.id;
+      btn.innerHTML = '<span class="chk-ico"></span><span class="chk-txt"><b></b><small></small></span>';
+    }
+    wanted[c.id] = btn;
+    var cls = 'chk-item ' + (c.ok ? 'ok' : (c.level === 'req' ? 'bad' : 'warn'));
+    if(btn.className !== cls) btn.className = cls;
+    if(btn.dataset.gotoSec !== String(c.sec)) btn.dataset.gotoSec = String(c.sec);
+    if((btn.dataset.focus || '') !== (c.focus || '')) btn.dataset.focus = c.focus || '';
+    var ico = btn.querySelector('.chk-ico');
+    var ni = c.ok ? '✓' : (c.level === 'req' ? '✕' : '!');
+    if(ico.textContent !== ni) ico.textContent = ni;
+    var bEl = btn.querySelector('.chk-txt b');
+    if(bEl.textContent !== c.label) bEl.textContent = c.label;
+    var sEl = btn.querySelector('.chk-txt small');
+    var dt = c.detail || '';
+    if(sEl.textContent !== dt) sEl.textContent = dt;
+    sEl.style.display = dt ? '' : 'none';
+    return btn;
+  });
+  cur.forEach(function(b){ if(!wanted[b.dataset.chk]) b.remove(); });
+  if(reorder){
+    nodes.forEach(function(n, i){
+      var at = list.children[i];
+      if(at !== n) list.insertBefore(n, at || null);
+    });
+  } else {
+    nodes.forEach(function(n){ if(n.parentNode !== list) list.appendChild(n); });
+  }
+}
+
+function updateChecks(immediate){
   var checks = runChecks();
   lastChecks = checks;
   var req = checks.filter(function(c){ return c.level === 'req'; });
@@ -1700,11 +1961,10 @@ function updateChecks(){
 
   function rank(c){ if(!c.ok) return c.level === 'req' ? 0 : 1; return c.level === 'req' ? 2 : 3; }
   var order = checks.slice().sort(function(a, b){ var d = rank(a) - rank(b); return d !== 0 ? d : (a.sec - b.sec); });
-  $('#checkList').innerHTML = order.map(function(c){
-    var cls = c.ok ? 'ok' : (c.level === 'req' ? 'bad' : 'warn');
-    var ico = c.ok ? '✓' : (c.level === 'req' ? '✕' : '!');
-    return '<button type="button" class="chk-item ' + cls + '" data-goto-sec="' + c.sec + '" data-focus="' + esc(c.focus) + '" data-chk="' + c.id + '"><span class="chk-ico">' + ico + '</span><span class="chk-txt"><b>' + esc(c.label) + '</b>' + (c.detail ? '<small>' + esc(c.detail) + '</small>' : '') + '</span></button>';
-  }).join('');
+  paintCheckList(order, false);
+  clearTimeout(chkOrderTimer);
+  if(immediate){ paintCheckList(order, true); }
+  else { chkOrderTimer = setTimeout(function(){ paintCheckList(order, true); }, 320); }
 
   var secBad = {};
   checks.forEach(function(c){ if(c.level === 'req' && !c.ok) secBad[c.sec] = true; });
@@ -1778,6 +2038,7 @@ function updatePresetUI(){
   $('#typePill').textContent = '유형 · ' + presetOf(state.type).short;
   $$('#dirSeg [data-dir]').forEach(function(b){ b.classList.toggle('on', b.dataset.dir === state.pay.direction); });
   $$('#paymodeSeg [data-paymode]').forEach(function(b){ b.classList.toggle('on', b.dataset.paymode === state.pay.payMode); });
+  $$('#liabSeg [data-liab]').forEach(function(b){ b.classList.toggle('on', b.dataset.liab === state.liability); });
   $$('#attachGrid .attach-item').forEach(function(l){ var cb = l.querySelector('input'); if(cb) l.classList.toggle('on', cb.checked); });
   var ct = (state.cl.court.court || '').trim();
   $$('#courtChips .chip').forEach(function(ch){ ch.classList.toggle('on', ch.dataset.court === ct); });
@@ -1791,11 +2052,67 @@ function updateLive(){
   else { kr.className = 'amount-kr off'; kr.textContent = '금액을 입력하면 한글 금액이 자동으로 표시됩니다.'; }
   var ck = $('#cContractKR'), ca = Number(S.case.contractAmount) || 0;
   ck.textContent = ca > 0 ? korAmount(ca) : '';
-  $('#sigAName').textContent = (S.partyA.name || '').trim() || '(갑 회사명 미입력)';
-  $('#sigBName').textContent = (S.partyB.name || '').trim() || '(을 회사명 미입력)';
-  ['a', 'b'].forEach(function(w){
-    var sg = S.sig[w], hasS = !!sg.sig, hasT = !!sg.stamp;
-    var W = w.toUpperCase();
+
+  /* 공동도급 · 공동하도급 상태 표시 */
+  var jb = $('#jointBadges');
+  if(jb){
+    var badges = [];
+    if(isJointSide('a')) badges.push('<span class="pill static jbadge">갑 · 공동도급 ' + S.partiesA.length + '개사 (대표사 ' + roleLabel('a', S.repA) + ')</span>');
+    if(isJointSide('b')) badges.push('<span class="pill static jbadge">을 · 공동하도급 ' + S.partiesB.length + '개사 (대표사 ' + roleLabel('b', S.repB) + ')</span>');
+    if(isJoint()) badges.push('<span class="pill static jbadge">합의서 ' + (S.partiesA.length + S.partiesB.length) + '부 작성</span>');
+    jb.innerHTML = badges.join('');
+  }
+  ['a', 'b'].forEach(function(side){
+    var W = side.toUpperCase();
+    var el = $('#shareSum' + W);
+    if(el){
+      if(isJointSide(side)){
+        el.classList.remove('hidden');
+        var sum = shareSum(side);
+        var zero = sideParties(side).some(function(p){ return (Number(p.share) || 0) <= 0; });
+        var ok = Math.abs(sum - 100) < 0.01 && !zero;
+        el.className = 'share-sum ' + (ok ? 'ok' : 'bad');
+        el.textContent = ok ? ('지분율 합계 ' + fmtPct(sum) + ' ✓') : ('⚠ 지분율 합계 ' + fmtPct(sum) + (zero ? ' · 각 사 지분율을 입력하세요' : ' — 100%로 맞춰 주세요'));
+      } else { el.classList.add('hidden'); el.textContent = ''; }
+    }
+    var btn = $('#addParty' + W);
+    if(btn){
+      var maxed = sideParties(side).length >= MAX_PARTIES;
+      btn.disabled = maxed;
+      btn.textContent = (side === 'a' ? '＋ 공동도급사 추가' : '＋ 공동하도급사 추가') + (maxed ? ' (최대 4개사)' : '');
+    }
+    var st2 = $('#sideTitle' + W);
+    if(st2) st2.innerHTML = sideBase(side) + ' — ' + (side === 'a' ? '도급사' : '수급(하도급)사')
+      + (isJointSide(side) ? ' <span class="opt" style="font-weight:600">· ' + (side === 'a' ? '공동도급' : '공동하도급') + ' ' + sideParties(side).length + '개사</span>' : ' <span class="opt" style="font-weight:500">· 단독</span>');
+  });
+  var lb = $('#liabBox');
+  if(lb){
+    lb.classList.toggle('hidden', !isJoint());
+    var lh = $('#liabHint');
+    if(lh) lh.innerHTML = state.liability === 'share'
+      ? '각 사가 자기 지분율만큼만 책임을 지고 권리를 행사합니다. 제4조에 <b>회사별 분담 금액(자동 계산)</b> 표가 들어가고, 1원 단수 차이는 대표사가 보정합니다.'
+      : '각 사를 통칭하여 “갑”·“을”으로 묶고, 구성사가 <b>연대하여</b> 책임을 지고 권리를 행사합니다(기본).'; 
+  }
+  var dj = $('#dirJointHint');
+  if(dj) dj.classList.toggle('hidden', !isJoint());
+  var sq = $('#qtyNote');
+  if(sq){
+    var nAll = S.partiesA.length + S.partiesB.length;
+    sq.innerHTML = nAll > 2
+      ? ('<b>' + nAll + '부 작성 · 간인(割印) 필수</b> — 참여 법인이 ' + nAll + '개사이므로 합의서를 똑같이 <b>' + nAll + '부</b> 만들어 각 사가 1부씩 보관합니다. 인쇄한 뒤 모든 부를 옆면에 겹쳐 <b>간인</b>을 찍어야 페이지를 바꿔치기하는 위·변조를 막을 수 있습니다. 인쇄물 양옆 회색 <b>‘간인’ 위치 가이드</b>에 맞춰 날인하세요.')
+      : '<b>2부 작성 · 간인(割印) 필수</b> — 합의서는 똑같이 <b>2부</b>를 만들어 갑과 을이 각 1부씩 보관합니다. 인쇄한 뒤 두 부를 옆면에 겹쳐 <b>간인</b>을 찍어야 페이지를 바꿔치기하는 위·변조를 막을 수 있습니다. 인쇄물 양옆 회색 <b>‘간인’ 위치 가이드</b>에 맞춰 날인하세요.';
+  }
+
+  /* 서명 카드 이름·역할·상태 */
+  sigKeys().forEach(function(who){
+    var W = who.toUpperCase();
+    var m = whoSideIdx(who);
+    var p = sideParties(m.side)[m.idx] || {};
+    var nm = $('#sig' + W + 'Name');
+    if(nm) nm.textContent = (p.name || '').trim() || ('(' + roleLabel(m.side, m.idx) + ' 회사명 미입력)');
+    var rt = $('#sigRoleTag' + W);
+    if(rt) rt.textContent = shareTag(m.side, m.idx);
+    var sg = S.sig[who] || { sig:'', stamp:'' }, hasS = !!sg.sig, hasT = !!sg.stamp;
     var st = $('#sigStatus' + W);
     if(st){
       st.textContent = hasS && hasT ? '손글씨 서명 + 도장 있음' : (hasS ? '손글씨 서명 있음' : (hasT ? '도장 있음' : '서명·도장 없음'));
@@ -1839,11 +2156,89 @@ function renderCustoms(){
   }).join('');
 }
 
+/* ── 당사자 카드 (갑·을 / 공동도급·공동하도급 최대 4개사) ──── */
+function partyFieldsHTML(side, i, p){
+  var pfx = side === 'a' ? 'pa' : 'pb';
+  var sfx = i === 0 ? '' : String(i + 1);
+  var dk = 'parties' + side.toUpperCase() + '.' + i + '.';
+  function id(n){ return pfx + sfx + n; }
+  var phName = i === 0 ? (side === 'a' ? '예: (주)○○건설' : '예: (주)△△이앤씨') : (side === 'a' ? '예: (주)□□전기' : '예: (주)◇◇설비');
+  var phCeo = i === 0 ? (side === 'a' ? '예: 김○○' : '예: 박○○') : (side === 'a' ? '예: 최□□' : '예: 한◇◇');
+  var phAddr = i === 0 ? (side === 'a' ? '예: 서울특별시 ○○구 ○○로 100' : '예: 경기도 ○○시 ○○로 200') : '예: 인천광역시 ○○구 ○○로 300';
+  var phMgr = i === 0 ? (side === 'a' ? '예: 이○○ 과장' : '예: 정○○ 대리') : '예: 담당자 성명';
+  var phContact = i === 0 ? (side === 'a' ? '예: 02-000-0000 / lee@example.com' : '예: 031-000-0000') : '예: 032-000-0000';
+  return ''
+    + '<div class="field"><label for="' + id('Name') + '">상호 (법인명)<span class="req-dot">*</span></label><input type="text" id="' + id('Name') + '" data-k="' + dk + 'name" value="' + esc(p.name || '') + '" placeholder="' + phName + '" autocomplete="organization"></div>'
+    + '<div class="field"><label for="' + id('Ceo') + '">대표이사<span class="req-dot">*</span></label><input type="text" id="' + id('Ceo') + '" data-k="' + dk + 'ceo" value="' + esc(p.ceo || '') + '" placeholder="' + phCeo + '"></div>'
+    + '<div class="field"><label for="' + id('Reg') + '">사업자등록번호<span class="req-dot">*</span></label><input type="text" id="' + id('Reg') + '" data-k="' + dk + 'reg" data-fmt="bizno" inputmode="numeric" value="' + esc(p.reg || '') + '" placeholder="000-00-00000"></div>'
+    + '<div class="field"><label for="' + id('Corp') + '">법인등록번호<span class="opt">선택</span></label><input type="text" id="' + id('Corp') + '" data-k="' + dk + 'corp" data-fmt="corpno" inputmode="numeric" value="' + esc(p.corp || '') + '" placeholder="000000-0000000"></div>'
+    + '<div class="field col2"><label for="' + id('Addr') + '">본점 주소<span class="opt">권장</span></label><input type="text" id="' + id('Addr') + '" data-k="' + dk + 'addr" value="' + esc(p.addr || '') + '" placeholder="' + phAddr + '"></div>'
+    + '<div class="field"><label for="' + id('Mgr') + '">담당자<span class="opt">선택</span></label><input type="text" id="' + id('Mgr') + '" data-k="' + dk + 'mgr" value="' + esc(p.mgr || '') + '" placeholder="' + phMgr + '"></div>'
+    + '<div class="field"><label for="' + id('Contact') + '">담당자 연락처<span class="opt">선택</span></label><input type="text" id="' + id('Contact') + '" data-k="' + dk + 'contact" value="' + esc(p.contact || '') + '" placeholder="' + phContact + '"></div>'
+    + '<div class="field col2"><label for="' + id('Agent') + '">법률대리인 · 위임인<span class="opt">선택</span></label><input type="text" id="' + id('Agent') + '" data-k="' + dk + 'agent" value="' + esc(p.agent || '') + '" placeholder="예: 법무법인 ○○ 변호사 ○○○"></div>';
+}
+function partyCardHTML(side, i){
+  var p = sideParties(side)[i] || {};
+  var joint = isJointSide(side);
+  var rep = repIdxOf(side);
+  var role = roleLabel(side, i);
+  var tagCls = side === 'a' ? 'party-tag' : 'party-tag b';
+  var word = side === 'a' ? '공동도급사' : '공동하도급사';
+  var isRep = joint && i === rep;
+  var head = '<div class="party-head"><span class="' + tagCls + '">' + role + '</span>';
+  if(joint){
+    head += isRep
+      ? '<span class="party-role rep">대표사</span>'
+      : '<span class="party-role">구성원사</span><button type="button" class="btn tiny ghost" data-act="party-rep" data-side="' + side + '" data-idx="' + i + '">대표사 지정</button>';
+    head += '<small>' + word + ' ' + (i + 1) + ' / ' + sideParties(side).length + '</small>';
+    head += '<button type="button" class="icon-btn del-party" data-act="party-del" data-side="' + side + '" data-idx="' + i + '" title="공동사 삭제" aria-label="' + role + ' 삭제">✕</button>';
+  } else {
+    head += '<small>' + (side === 'a' ? '첫 번째 당사자 회사 (단독 도급사)' : '두 번째 당사자 회사 (단독 하도급사)') + '</small>';
+  }
+  head += '</div>';
+  var shareHtml = '';
+  if(joint){
+    var pfx = side === 'a' ? 'pa' : 'pb';
+    var sfx = i === 0 ? '' : String(i + 1);
+    shareHtml = '<div class="share-row"><label for="' + pfx + sfx + 'Share">지분율 (%)<span class="req-dot">*</span></label><div class="share-inp"><input type="number" id="' + pfx + sfx + 'Share" data-k="parties' + side.toUpperCase() + '.' + i + '.share" data-share="' + side + '" data-share-idx="' + i + '" min="0" max="100" step="0.1" inputmode="decimal" value="' + (Number(p.share) || 0) + '" aria-label="' + role + ' 지분율"><span>%</span></div></div>';
+  }
+  return '<div class="party-card' + (joint ? ' joint' : '') + '" data-party="' + side + '" data-idx="' + i + '">' + head + '<div class="grid2">' + partyFieldsHTML(side, i, p) + '</div>' + shareHtml + '</div>';
+}
+function renderParties(){
+  var a = $('#partiesA'), b = $('#partiesB');
+  if(a) a.innerHTML = state.partiesA.map(function(_, i){ return partyCardHTML('a', i); }).join('');
+  if(b) b.innerHTML = state.partiesB.map(function(_, i){ return partyCardHTML('b', i); }).join('');
+}
+
+/* ── 서명 카드 (등록된 모든 당사자별 자동 생성) ───────────── */
+function renderSigCards(){
+  var box = $('#sigCards'); if(!box) return;
+  var html = '';
+  ['a', 'b'].forEach(function(side){
+    sideParties(side).forEach(function(p, i){
+      var who = partyKey(side, i);
+      var W = who.toUpperCase();
+      var role = roleLabel(side, i);
+      var joint = isJointSide(side);
+      var tagCls = side === 'a' ? 'party-tag' : 'party-tag b';
+      var roleTag = joint ? '<span class="sig-role-tag" id="sigRoleTag' + W + '"></span>' : '';
+      html += '<div class="sig-card" data-sig="' + who + '">'
+        + '<div class="sig-head"><span class="' + tagCls + '">' + role + '</span>' + roleTag + '<span class="sig-co" id="sig' + W + 'Name">' + esc(role) + '</span><span class="sig-no" id="sigStatus' + W + '">서명·도장 없음</span></div>'
+        + '<div class="sig-cols"><div><div class="pad-wrap"><canvas id="pad' + W + '" class="sig-canvas" data-who="' + who + '" aria-label="' + role + ' 손글씨 서명 패드"></canvas><div class="pad-ph" id="padPh' + W + '">여기에 손가락·마우스로 서명</div></div>'
+        + '<div class="pad-actions"><button class="btn small ghost" type="button" data-act="pad-undo" data-who="' + who + '">↶ 되돌리기</button><button class="btn small ghost" type="button" data-act="pad-clear" data-who="' + who + '">지우기</button></div></div>'
+        + '<div class="stamp-box"><div class="stamp-view"><div class="stamp-thumb" id="stampThumb' + W + '"><div class="no">도장<br>없음</div></div><div class="stamp-meta"><div id="stampMeta' + W + '">투명 배경 PNG 권장</div><a class="link" href="https://you9502117-eng.github.io/stamp-maker/" target="_blank" rel="noopener" style="font-size:11px">전자도장·서명 생성기에서 만들기</a></div></div>'
+        + '<div style="display:flex;gap:6px;flex-wrap:wrap"><label class="upload-btn" for="stamp' + W + '">도장 PNG 올리기<input class="visually-hidden" type="file" id="stamp' + W + '" data-stamp="' + who + '" accept="image/png,image/jpeg,image/webp"></label><button class="btn small ghost hidden" type="button" data-act="stamp-del" data-who="' + who + '" id="stampDel' + W + '">도장 삭제</button></div></div></div></div>';
+    });
+  });
+  box.innerHTML = html;
+  initPads();
+}
+
 function renderStamps(){
-  ['a', 'b'].forEach(function(w){
-    var W = w.toUpperCase(), sg = state.sig[w];
+  sigKeys().forEach(function(who){
+    var W = who.toUpperCase(), sg = state.sig[who] || { sig:'', stamp:'' };
     var th = $('#stampThumb' + W);
-    if(th) th.innerHTML = sg.stamp ? '<img src="' + sg.stamp + '" alt="' + (w === 'a' ? '갑' : '을') + ' 도장">' : '<div class="no">도장<br>없음</div>';
+    if(th) th.innerHTML = sg.stamp ? '<img src="' + sg.stamp + '" alt="' + whoLabel(who) + ' 도장">' : '<div class="no">도장<br>없음</div>';
     var meta = $('#stampMeta' + W);
     if(meta) meta.textContent = sg.stamp ? '도장 PNG 적용됨' : '투명 배경 PNG 권장';
     var del = $('#stampDel' + W);
@@ -1852,6 +2247,8 @@ function renderStamps(){
 }
 
 function syncUI(){
+  renderParties();
+  renderSigCards();
   $$('[data-k]').forEach(function(el){
     var v = getPath(state, el.dataset.k);
     if(el.type === 'checkbox') el.checked = !!v;
@@ -1865,7 +2262,7 @@ function syncUI(){
   padsReload();
   updateVisibility();
   updateLive();
-  updateChecks();
+  updateChecks(true);
   renderDocOnly();
 }
 
@@ -1878,7 +2275,7 @@ function afterChange(){
 }
 
 /* ── 서명 패드 ────────────────────────────────────────────── */
-var pads = { a:null, b:null };
+var pads = {};
 function initPad(who){
   var canvas = $('#pad' + who.toUpperCase());
   if(!canvas) return null;
@@ -1971,18 +2368,20 @@ function initPad(who){
 }
 
 function initPads(){
-  pads.a = initPad('a');
-  pads.b = initPad('b');
+  pads = {};
+  sigKeys().forEach(function(who){ pads[who] = initPad(who); });
   requestAnimationFrame(function(){
-    if(pads.a) pads.a.resize();
-    if(pads.b) pads.b.resize();
+    Object.keys(pads).forEach(function(k){ if(pads[k]) pads[k].resize(); });
   });
 }
+function padsResizeAll(){
+  Object.keys(pads).forEach(function(k){ if(pads[k]) pads[k].resize(); });
+}
 function padsReload(){
-  ['a', 'b'].forEach(function(w){
+  sigKeys().forEach(function(w){
     var st = pads[w]; if(!st) return;
     st.strokes = []; st.cur = null; st.drawing = false;
-    var src = state.sig[w].sig;
+    var src = (state.sig[w] || {}).sig || '';
     if(src){
       var img = new Image();
       img.onload = function(){ st.bg = img; st.redraw(); };
@@ -2017,7 +2416,7 @@ function padClear(who){
   st.strokes = []; st.cur = null; st.bg = null;
   state.sig[who].sig = '';
   st.redraw(); afterSigChange(who);
-  toast(who === 'a' ? '갑 서명을 지웠습니다' : '을 서명을 지웠습니다');
+  toast(whoLabel(who) + ' 서명을 지웠습니다');
 }
 
 /* ── 도장 이미지 ──────────────────────────────────────────── */
@@ -2045,9 +2444,10 @@ function handleStampFile(who, file){
   if(!file) return;
   if(!/^image\//.test(file.type || '')){ toast('이미지 파일(PNG·JPG)만 올릴 수 있습니다'); return; }
   shrinkImage(file, 360).then(function(dataUrl){
+    if(!state.sig[who]) state.sig[who] = { sig:'', stamp:'' };
     state.sig[who].stamp = dataUrl;
     renderStamps(); updateLive(); updateChecks(); renderDocOnly(); scheduleSave();
-    toast((who === 'a' ? '갑' : '을') + ' 도장 이미지를 넣었습니다');
+    toast(whoLabel(who) + ' 도장 이미지를 넣었습니다');
   }).catch(function(){ toast('이미지를 읽지 못했습니다'); });
 }
 
@@ -2204,6 +2604,62 @@ function setPayMode(mode){
   syncUI(); scheduleSave();
 }
 
+/* ── 공동도급 · 공동하도급 당사자 추가 / 삭제 / 대표사 지정 ── */
+function addParty(side){
+  var list = sideParties(side);
+  if(list.length >= MAX_PARTIES){ toast('공동사는 각 측 최대 4개사까지 추가할 수 있습니다'); return; }
+  var wasSingle = list.length === 1;
+  list.push(makeParty());
+  if(wasSingle) initSharesEqual(list, repIdxOf(side));
+  normalizeState(state);
+  renderParties();
+  renderSigCards();
+  updateVisibility(); updateLive(); updateChecks(); renderDocOnly(); scheduleSave();
+  var role = roleLabel(side, list.length - 1);
+  toast(role + ' (' + (side === 'a' ? '공동도급사' : '공동하도급사') + ') 카드를 추가했습니다 — 지분율을 입력하세요', { ms: 4200 });
+  var pfx = side === 'a' ? 'pa' : 'pb';
+  var sel = '#' + pfx + (list.length === 1 ? '' : String(list.length)) + 'Name';
+  requestAnimationFrame(function(){
+    try {
+      var el = $(sel);
+      if(el){ el.scrollIntoView({ block:'center', behavior:'smooth' }); el.focus({ preventScroll:true }); }
+    } catch(e){}
+  });
+}
+function delParty(side, idx){
+  var list = sideParties(side);
+  if(list.length <= 1){ toast('당사자는 최소 1개사가 필요합니다'); return; }
+  var role = roleLabel(side, idx);
+  var nm = (list[idx].name || '').trim() || role;
+  uiConfirm(role + ' 공동사를 삭제할까요?', '<b>' + esc(nm) + '</b>의 회사 정보와 서명·도장이 함께 삭제됩니다.' + (isJointSide(side) && list.length === 2 ? ' 남은 1개사는 단독 당사자(지분 100%)로 돌아갑니다.' : ''), '삭제').then(function(ok){
+    if(!ok) return;
+    var oldSigs = list.map(function(_, i){ var k = partyKey(side, i); return state.sig[k] ? clone(state.sig[k]) : { sig:'', stamp:'' }; });
+    list.splice(idx, 1);
+    oldSigs.splice(idx, 1);
+    for(var j = 0; j < MAX_PARTIES; j++) delete state.sig[partyKey(side, j)];
+    list.forEach(function(_, i){ state.sig[partyKey(side, i)] = oldSigs[i] || { sig:'', stamp:'' }; });
+    if(list.length === 1) list[0].share = 100;
+    var repKey = side === 'a' ? 'repA' : 'repB';
+    if(state[repKey] === idx) state[repKey] = 0;
+    else if(state[repKey] > idx) state[repKey] -= 1;
+    normalizeState(state);
+    renderParties(); renderSigCards(); syncUI(); scheduleSave();
+    toast(role + ' 공동사를 삭제했습니다');
+  });
+}
+function setRep(side, idx){
+  if(side === 'a') state.repA = idx; else state.repB = idx;
+  normalizeState(state);
+  renderParties(); renderSigCards();
+  updateLive(); updateChecks(); renderDocOnly(); scheduleSave();
+  toast(roleLabel(side, idx) + '을(를) 대표사로 지정했습니다', { ms: 2200 });
+}
+function setLiability(v){
+  state.liability = v === 'share' ? 'share' : 'solidary';
+  updateLive(); updateChecks(); renderDocOnly(); scheduleSave();
+  toast(v === 'share' ? '지분율 비율 분담(각 사별) — 제4조에 회사별 분담 금액표를 넣었습니다' : '연대 책임·권리(통칭) — 각 사를 통칭하여 “갑”·“을”으로 묶었습니다', { ms: 3600 });
+}
+
 /* ── 분할지급 · 특약 ──────────────────────────────────────── */
 function addSchedRow(){
   if(!state.pay.schedule) state.pay.schedule = [];
@@ -2293,8 +2749,11 @@ function download(name, content, mime){
 }
 function exportDoc(){
   var docCss = $('#docStyle').textContent;
-  var inner = modelToHTML(buildModel());
-  var extra = '.doc .it{display:block}.doc .it .ord{display:inline;margin-right:1mm}.doc .it .tx{display:inline}.doc .doc-party{display:block}.doc .doc-role{display:inline-block;width:11mm;vertical-align:top}.doc .doc-pl{display:inline-block;width:88%;vertical-align:top}.doc-preamble{text-align:left}';
+  var Mdoc = buildModel();
+  var inner = modelToHTML(Mdoc);
+  var roleW = Mdoc.joint ? '24mm' : '11mm';
+  var plW = Mdoc.joint ? '84%' : '88%';
+  var extra = '.doc .it{display:block}.doc .it .ord{display:inline;margin-right:1mm}.doc .it .tx{display:inline}.doc .doc-party{display:block}.doc .doc-role{display:inline-block;width:' + roleW + ';vertical-align:top}.doc .doc-role-sub{display:block}.doc .doc-pl{display:inline-block;width:' + plW + ';vertical-align:top}.doc .sig-role-line{display:block}.sig-tbl{border-collapse:separate}.doc-preamble{text-align:left}';
   var html = '\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>합의서</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page WordSection1{size:210mm 297mm;margin:16mm 17mm 15mm 17mm} div.WordSection1{page:WordSection1} html,body{margin:0;padding:0;background:#fff;color:#111827} body{font-family:"Batang","바탕",serif} .doc{width:auto;margin:0;padding:0} ' + docCss + ' ' + extra + '</style></head><body><div class="WordSection1"><div class="doc">' + inner + '</div></div></body></html>';
   download(fileBase() + '.doc', html, 'application/msword;charset=utf-8');
   toast('Word(.doc) 파일로 내보냈습니다 — 한글·MS워드에서 열 수 있습니다');
@@ -2341,7 +2800,7 @@ function importJsonFile(file){
       if(!ok) return;
       var base = buildFromPreset(PRESET_MAP[obj.type] ? obj.type : 'balance', null);
       deepMerge(base, obj);
-      state = base;
+      state = normalizeState(base);
       syncUI(); scheduleSave();
       toast('백업 파일에서 복원했습니다');
     });
@@ -2352,13 +2811,22 @@ function newDocument(){
     if(!ok) return;
     var prev = clone(state);
     var fresh = buildFromPreset('balance', prev);
-    /* 저장해 둔 당사자(회사) 정보로 다음 합의서를 자동 채움 */
+    /* 저장해 둔 당사자(회사·공동도급사) 정보로 다음 합의서를 자동 채움 */
     try {
       var savedParties = JSON.parse(localStorage.getItem(K_PARTIES) || 'null');
-      if(savedParties && savedParties.partyA && savedParties.partyA.name) fresh.partyA = deepMerge(fresh.partyA, savedParties.partyA);
-      if(savedParties && savedParties.partyB && savedParties.partyB.name) fresh.partyB = deepMerge(fresh.partyB, savedParties.partyB);
+      if(savedParties){
+        if(Array.isArray(savedParties.partiesA) && savedParties.partiesA.length){
+          fresh.partiesA = clone(savedParties.partiesA).map(function(p){ var q = makeParty(); deepMerge(q, p || {}); return q; });
+        } else if(savedParties.partyA && savedParties.partyA.name){ deepMerge(fresh.partiesA[0], savedParties.partyA); }
+        if(Array.isArray(savedParties.partiesB) && savedParties.partiesB.length){
+          fresh.partiesB = clone(savedParties.partiesB).map(function(p){ var q = makeParty(); deepMerge(q, p || {}); return q; });
+        } else if(savedParties.partyB && savedParties.partyB.name){ deepMerge(fresh.partiesB[0], savedParties.partyB); }
+        if(savedParties.repA != null) fresh.repA = savedParties.repA;
+        if(savedParties.repB != null) fresh.repB = savedParties.repB;
+      }
     } catch(e){}
-    fresh.sig = { a:{ sig:'', stamp:'' }, b:{ sig:'', stamp:'' } };
+    fresh.sig = {};
+    normalizeState(fresh);
     fresh.date = todayISO();
     fresh.type = 'balance';
     fresh.pay.bank = prev.pay.bank || fresh.pay.bank;
@@ -2421,12 +2889,15 @@ function handleAct(act, el){
     case 'custom-down': moveCustom(+el.dataset.idx, 1); break;
     case 'custom-del': delCustom(+el.dataset.idx); break;
     case 'court-quick': state.cl.court.court = el.dataset.court; syncUI(); scheduleSave(); break;
+    case 'party-add': addParty(el.dataset.side); break;
+    case 'party-del': delParty(el.dataset.side, +el.dataset.idx); break;
+    case 'party-rep': setRep(el.dataset.side, +el.dataset.idx); break;
     case 'pad-undo': padUndo(el.dataset.who); break;
     case 'pad-clear': padClear(el.dataset.who); break;
     case 'stamp-del':
       state.sig[el.dataset.who].stamp = '';
       renderStamps(); updateLive(); updateChecks(); renderDocOnly(); scheduleSave();
-      toast((el.dataset.who === 'a' ? '갑' : '을') + ' 도장을 삭제했습니다');
+      toast(whoLabel(el.dataset.who) + ' 도장을 삭제했습니다');
       break;
     case 'print': doPrint(); break;
     case 'export-doc': exportDoc(); break;
@@ -2504,21 +2975,22 @@ function bindEvents(){
     if(dir){ setDirection(dir.dataset.dir); return; }
     var pm = t.closest('[data-paymode]');
     if(pm){ setPayMode(pm.dataset.paymode); return; }
+    var lb = t.closest('[data-liab]');
+    if(lb && t.closest('#liabSeg')){ setLiability(lb.dataset.liab); return; }
     var chk = t.closest('[data-goto-sec]');
     if(chk){ goSection(+chk.dataset.gotoSec, chk.dataset.focus || ''); return; }
     var actEl = t.closest('[data-act]');
     if(actEl){ handleAct(actEl.dataset.act, actEl); return; }
   });
 
-  /* 도장 파일 */
-  ['stampA', 'stampB'].forEach(function(id){
-    var inp = $('#' + id);
-    if(!inp) return;
-    inp.addEventListener('change', function(){
-      var f = inp.files && inp.files[0];
-      handleStampFile(inp.dataset.stamp, f);
-      inp.value = '';
-    });
+  /* 도장 파일 (당사자별 카드가 동적 생성되므로 위임 처리) */
+  var sigBox = $('#sigCards');
+  if(sigBox) sigBox.addEventListener('change', function(e){
+    var inp = e.target;
+    if(!inp || !inp.matches || !inp.matches('input[type="file"][data-stamp]')) return;
+    var f = inp.files && inp.files[0];
+    handleStampFile(inp.dataset.stamp, f);
+    inp.value = '';
   });
 
   /* JSON 복원 */
@@ -2532,18 +3004,15 @@ function bindEvents(){
   /* 종이 맞춤 · 패드 크기 */
   window.addEventListener('resize', function(){
     fitPaper();
-    if(pads.a) pads.a.resize();
-    if(pads.b) pads.b.resize();
+    padsResizeAll();
   });
   if(window.ResizeObserver){
     var ro = new ResizeObserver(function(){
-      if(pads.a) pads.a.resize();
-      if(pads.b) pads.b.resize();
+      padsResizeAll();
       fitPaper();
     });
     var ps = $('#paperScroll'); if(ps) ro.observe(ps);
-    var p1 = $('#padA'); if(p1) ro.observe(p1);
-    var p2 = $('#padB'); if(p2) ro.observe(p2);
+    var psc = $('#sigCards'); if(psc) ro.observe(psc);
   }
 
   /* 스크롤 위치에 따른 현재 단계 */
@@ -2573,7 +3042,8 @@ function bindEvents(){
 function init(){
   state = loadState();
   renderPresets();
-  initPads();
+  renderParties();
+  renderSigCards();
   bindEvents();
   try {
     var pref = JSON.parse(localStorage.getItem(K_PREF) || 'null');
@@ -2602,7 +3072,11 @@ window.__SA__ = {
   buildText: function(){ return modelToText(buildModel()); },
   buildHtml: function(){ return modelToHTML(buildModel()); },
   fitPaper: fitPaper,
-  mode: MODE
+  mode: MODE,
+  allocateShares: allocateShares,
+  isJoint: isJoint,
+  roleLabel: roleLabel,
+  shareTag: shareTag
 };
 
 })();
