@@ -3242,7 +3242,12 @@ var DX = (function(){
       paras.push(para(run('간인(割印) 안내', { sz: sz(9.2), bold: true, color: NAVY }), { spacing:{ before:0, after: tw(5), line: line(1.1) } }));
       var bullets = [];
       var note = String(M.note || '').replace(/^※\s*/, '');
-      if(note) bullets.push(note);
+      if(note){
+        /* 안내 상자 첫 줄은 '…보관합니다.' 로 다듬고, 간인 문장은 아래 별도 안내로 붙인다 */
+        var body = note.replace(/\s*,?\s*인쇄 후[^.]*\.?\s*$/, '');
+        if(body !== note) body = body.replace(/하며$/, '합니다.');
+        bullets.push(body || note);
+      }
       if(ganin) bullets.push('각 사는 대표이사 기명·날인 후 본문 각 장의 좌우 간인 가이드 위치에 간인(割印)을 날인합니다.');
       bullets.forEach(function(b){
         paras.push(para(run('• ' + b, { sz: sz(8.3), color:'48525F' }), {
