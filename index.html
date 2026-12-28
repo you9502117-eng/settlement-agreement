@@ -2991,7 +2991,7 @@ var DX = (function(){
     if(o.ind) out += '<w:tblInd w:w="' + o.ind + '" w:type="dxa"/>';
     out += tblBordersXml(o.borders || {});
     out += '<w:tblLayout w:type="fixed"/>';
-    var m = o.cellMar || { top:60, bottom:60, left:90, right:90 };
+    var m = o.cellMar || { top:110, bottom:110, left:90, right:90 };
     out += '<w:tblCellMar>' + marEdges(m) + '</w:tblCellMar>';
     out += '</w:tblPr><w:tblGrid>';
     (o.grid || []).forEach(function(w){ out += '<w:gridCol w:w="' + w + '"/>'; });
@@ -3008,7 +3008,8 @@ var DX = (function(){
     return out + '</w:tbl>';
   }
   function spacerPara(){
-    return para('<w:r><w:rPr><w:sz w:val="6"/><w:szCs w:val="6"/></w:rPr><w:t></w:t></w:r>', { spacing:{ before:0, after:0, line:120 } });
+    /* 빈 단락 사이 여백 — 한글 잘림 방지를 위해 줄간격은 배수 1.0(line=240 auto)만 사용 */
+    return para('<w:r><w:rPr><w:sz w:val="6"/><w:szCs w:val="6"/></w:rPr><w:t></w:t></w:r>', { spacing:{ before:0, after:0, line:240 } });
   }
 
   /* ── 서명/도장 이미지 (data URL → PNG/JPEG 바이트 + 크기) ── */
@@ -3169,7 +3170,7 @@ var DX = (function(){
         ] };
       });
       return tableXml({
-        grid: [1644, 7994], totalTw: 0, cellMar: { top:60, bottom:60, left:0, right:0 },
+        grid: [1644, 7994], totalTw: 0, cellMar: { top:110, bottom:110, left:0, right:0 },
         borders: {}, rows: rows
       });
     }
@@ -3192,7 +3193,7 @@ var DX = (function(){
         runs += run(kv[1], { sz: sz(9.3), bold: true, color: NAVY_T });
       });
       return tableXml({
-        grid: [9298], totalTw: 9298, ind: cm(0.54), cellMar: { top:70, bottom:70, left:120, right:120 },
+        grid: [9298], totalTw: 9298, ind: cm(0.54), cellMar: { top:120, bottom:120, left:120, right:120 },
         borders: {},
         rows: [ { cells: [ {
           w: 9298, bg: 'F5F8FC',
@@ -3211,7 +3212,8 @@ var DX = (function(){
           return { w: grid[i], bg: 'E8EDF4',
             borders: { top:{ sz:12, color:NAVY }, bottom:{ sz:8, color:NAVY } },
             valign: 'center',
-            paras: [ para(run(c, { sz: sz(8.75), bold: true, color: NAVY_T }), { jc:'center', spacing:{ before:0, after:0, line:110 } }) ] };
+            /* 머리글 줄간격: 배수 1.0(line=240 auto) — 110(0.46줄)이면 MS Word에서 한글 윗부분이 잘림 */
+            paras: [ para(run(c, { sz: sz(8.75), bold: true, color: NAVY_T }), { jc:'center', spacing:{ before:0, after:0, line:240 } }) ] };
         })
       };
       var bodyRows = [];
@@ -3241,7 +3243,7 @@ var DX = (function(){
       return tableXml({
         grid: grid,
         totalTw: grid.reduce(function(a, b){ return a + b; }, 0),
-        cellMar: { top:55, bottom:55, left:90, right:90 },
+        cellMar: { top:120, bottom:120, left:90, right:90 },
         borders: { top:{ sz:12, color:NAVY }, bottom:{ sz:12, color:NAVY }, insideH:{ sz:5, color:'BCC5CF' } },
         rows: [hdr].concat(bodyRows)
       });
@@ -3297,7 +3299,7 @@ var DX = (function(){
       });
       /* 8개사처럼 자리가 없으면 간인 안내를 표 아래 별도 박스로 */
       if(hintAt === -1 && n >= 4){
-        xml += para(undefined, { spacing:{ before:0, after:0, line:120 } });
+        xml += para(undefined, { spacing:{ before:0, after:0, line:240 } });
         xml += tableXml({
           grid: [cm(10.4)], totalTw: cm(10.4), cellMar: { top:110, bottom:110, left:150, right:150 },
           borders: {},

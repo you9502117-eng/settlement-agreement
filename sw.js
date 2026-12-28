@@ -1,4 +1,4 @@
-const CACHE_NAME = 'settlement-agreement-pwa-v4';
+const CACHE_NAME = 'settlement-agreement-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
