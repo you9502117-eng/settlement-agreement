@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="합의서">
 <meta name="application-name" content="합의서_츄즈잇">
-<meta name="description" content="건설공사 회사 간 분쟁 협의·합의서 초안 작성기 — 유형 프리셋 6종, 한글 금액 병기, 분할지급 검산, 보호 조항 빌더, 서명·도장, A4 인쇄/PDF·DOC·HTML·TXT·JSON 내보내기. 완전 오프라인.">
+<meta name="description" content="건설공사 회사 간 분쟁 협의·합의서 초안 작성기 — 유형 프리셋 6종, 한글 금액 병기, 분할지급 검산, 보호 조항 빌더, 서명·도장, A4 인쇄/PDF·Word(.docx)·HTML·TXT·JSON 내보내기. 완전 오프라인.">
 <!-- PWA:HEAD-START -->
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -912,7 +912,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--royal);width:17px;
         <div class="sub-h">내보내기 · 백업</div>
         <div class="export-grid">
           <button class="btn primary span2" type="button" data-act="print">🖨 인쇄 / PDF로 저장 (A4)</button>
-          <button class="btn" type="button" data-act="export-doc">Word (.doc)</button>
+          <button class="btn" type="button" data-act="export-doc">Word (.docx)</button>
           <button class="btn" type="button" data-act="export-html">HTML 사본</button>
           <button class="btn" type="button" data-act="export-txt">TXT 초안 저장</button>
           <button class="btn" type="button" data-act="copy-txt">TXT 초안 복사</button>
@@ -2747,16 +2747,728 @@ function download(name, content, mime){
     setTimeout(function(){ try { a.remove(); URL.revokeObjectURL(url); } catch(e){} }, 1500);
   } catch(e){ toast('파일을 만들지 못했습니다'); }
 }
+/* ── Word(.docx) 생성기 — 외부 라이브러리 0 · 순수 JS OOXML ZIP ──────────
+   work/agreement/build_docx.py(python-docx)의 A4 법률문서 레이아웃을 그대로
+   옮겼다: 제목·부제·굵은 구분선 · 당사자 표(다크 pill 배지·지분율) · 조문
+   왼쪽 세로바 · ①②③ 들여쓰기 · 분담표/분할지급표 · 계좌 박스 · 머리글
+   「간인」 · 꼬리말 쪽수 필드 · 2×2 서명·날인란(서명/도장 PNG 임베드) ·
+   첨부서류 체크란. ZIP은 STORE(무압축) + 순수 JS CRC32 로 만든다. */
+var DX = (function(){
+  var EA = '맑은 고딕', LAT = 'Malgun Gothic';
+  var NAVY = '1B2A41', NAVY_T = '14213D', BODY = '1B1F24', GRAY = '586270';
+  var EMU_MM = 36000;
+
+  function xe(s){
+    return String(s == null ? '' : s)
+      .replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]; })
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
+  }
+  function sz(pt){ return Math.max(1, Math.round(pt * 2)); }
+  function tw(pt){ return Math.round(pt * 20); }
+  function cm(v){ return Math.round(v * 567); }
+  function line(m){ return Math.round(m * 240); }
+
+  /* ── run · paragraph ─────────────────────────────────────── */
+  function rPr(o){
+    o = o || {};
+    var s = '<w:rFonts w:ascii="' + (o.lat || LAT) + '" w:hAnsi="' + (o.lat || LAT) + '" w:eastAsia="' + (o.ea || EA) + '" w:cs="' + (o.lat || LAT) + '"/>';
+    if(o.bold) s += '<w:b/><w:bCs/>';
+    if(o.color) s += '<w:color w:val="' + o.color + '"/>';
+    if(o.spacing) s += '<w:spacing w:val="' + Math.round(o.spacing * 20) + '"/>';
+    if(o.sz) s += '<w:sz w:val="' + o.sz + '"/><w:szCs w:val="' + o.sz + '"/>';
+    if(o.shd) s += '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shd + '"/>';
+    return '<w:rPr>' + s + '</w:rPr>';
+  }
+  function run(text, o){
+    o = o || {};
+    var s = String(text == null ? '' : text);
+    var rp = rPr(o);
+    var out = '', buf = '';
+    function flush(){
+      if(buf === '') return;
+      var sp = /^\s|\s$/.test(buf) ? ' xml:space="preserve"' : '';
+      out += '<w:r>' + rp + '<w:t' + sp + '>' + xe(buf) + '</w:t></w:r>';
+      buf = '';
+    }
+    for(var i = 0; i < s.length; i++){
+      var ch = s.charAt(i);
+      if(ch === '\n'){ flush(); out += '<w:r>' + rp + '<w:br/></w:r>'; }
+      else if(ch === '\t'){ flush(); out += '<w:r>' + rp + '<w:tab/></w:r>'; }
+      else buf += ch;
+    }
+    flush();
+    if(out === '') out = '<w:r>' + rp + '<w:t></w:t></w:r>';
+    return out;
+  }
+  /* **굵게** 표기를 살린 문단 런 */
+  function rich(text, o){
+    o = o || {};
+    var parts = String(text == null ? '' : text).split(/(\*\*[^*]+\*\*)/);
+    var out = '';
+    for(var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      if(!p) continue;
+      if(p.length > 4 && p.slice(0, 2) === '**' && p.slice(-2) === '**'){
+        var o2 = {};
+        for(var k in o) o2[k] = o[k];
+        o2.bold = true; o2.color = '101418';
+        out += run(p.slice(2, -2), o2);
+      } else {
+        out += run(p, o);
+      }
+    }
+    return out;
+  }
+  function pBdrXml(edges){
+    var out = '';
+    ['top', 'left', 'bottom', 'right'].forEach(function(e){
+      var d = edges[e]; if(!d) return;
+      out += '<w:' + e + ' w:val="' + (d.val || 'single') + '" w:sz="' + d.sz + '" w:space="' + (d.space == null ? 1 : d.space) + '" w:color="' + d.color + '"/>';
+    });
+    return out;
+  }
+  function pPrXml(o){
+    o = o || {};
+    var s = '';
+    if(o.style) s += '<w:pStyle w:val="' + o.style + '"/>';
+    if(o.keepNext) s += '<w:keepNext/>';
+    if(o.keepLines) s += '<w:keepLines/>';
+    if(o.pageBreakBefore) s += '<w:pageBreakBefore/>';
+    if(!o.noWidow) s += '<w:widowControl/>';
+    if(o.pBdr) s += '<w:pBdr>' + o.pBdr + '</w:pBdr>';
+    if(o.shd) s += '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shd + '"/>';
+    if(o.tabs) s += '<w:tabs>' + o.tabs + '</w:tabs>';
+    if(o.spacing){
+      var sp = '<w:spacing';
+      if(o.spacing.before != null) sp += ' w:before="' + o.spacing.before + '"';
+      if(o.spacing.after != null) sp += ' w:after="' + o.spacing.after + '"';
+      if(o.spacing.line != null) sp += ' w:line="' + o.spacing.line + '" w:lineRule="auto"';
+      sp += '/>';
+      s += sp;
+    }
+    if(o.ind){
+      var ind = '<w:ind';
+      if(o.ind.left != null) ind += ' w:left="' + o.ind.left + '"';
+      if(o.ind.right != null) ind += ' w:right="' + o.ind.right + '"';
+      if(o.ind.first != null) ind += ' w:firstLine="' + o.ind.first + '"';
+      if(o.ind.hanging != null) ind += ' w:hanging="' + o.ind.hanging + '"';
+      ind += '/>';
+      s += ind;
+    }
+    if(o.jc) s += '<w:jc w:val="' + o.jc + '"/>';
+    return s ? '<w:pPr>' + s + '</w:pPr>' : '';
+  }
+  function para(runs, o){ return '<w:p>' + pPrXml(o) + (runs || '') + '</w:p>'; }
+
+  /* ── 표 ──────────────────────────────────────────────────── */
+  function tblBordersXml(b){
+    var s = '<w:tblBorders>';
+    ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].forEach(function(e){
+      var d = b[e];
+      if(!d) s += '<w:' + e + ' w:val="nil"/>';
+      else s += '<w:' + e + ' w:val="' + (d.val || 'single') + '" w:sz="' + d.sz + '" w:space="0" w:color="' + d.color + '"/>';
+    });
+    return s + '</w:tblBorders>';
+  }
+  function tcBordersXml(b){
+    var s = '<w:tcBorders>';
+    ['top', 'left', 'bottom', 'right'].forEach(function(e){
+      var d = b[e]; if(!d) return;
+      s += '<w:' + e + ' w:val="' + (d.val || 'single') + '" w:sz="' + d.sz + '" w:space="0" w:color="' + d.color + '"/>';
+    });
+    return s + '</w:tcBorders>';
+  }
+  function marEdges(m){
+    return '<w:top w:w="' + m.top + '" w:type="dxa"/><w:left w:w="' + m.left + '" w:type="dxa"/><w:bottom w:w="' + m.bottom + '" w:type="dxa"/><w:right w:w="' + m.right + '" w:type="dxa"/>';
+  }
+  function tcXml(c){
+    var s = '<w:tcW w:w="' + c.w + '" w:type="dxa"/>';
+    if(c.span && c.span > 1) s += '<w:gridSpan w:val="' + c.span + '"/>';
+    if(c.borders) s += tcBordersXml(c.borders);
+    if(c.bg) s += '<w:shd w:val="clear" w:color="auto" w:fill="' + c.bg + '"/>';
+    if(c.mar) s += '<w:tcMar>' + marEdges(c.mar) + '</w:tcMar>';
+    if(c.valign) s += '<w:vAlign w:val="' + c.valign + '"/>';
+    var inner = (c.paras && c.paras.length) ? c.paras.join('') : para(undefined, { spacing:{ before:0, after:0, line:240 } });
+    return '<w:tc><w:tcPr>' + s + '</w:tcPr>' + inner + '</w:tc>';
+  }
+  function tableXml(o){
+    var out = '<w:tbl><w:tblPr>';
+    out += '<w:tblW w:w="' + (o.totalTw || 0) + '" w:type="' + (o.totalTw ? 'dxa' : 'auto') + '"/>';
+    out += '<w:jc w:val="center"/>';
+    if(o.ind) out += '<w:tblInd w:w="' + o.ind + '" w:type="dxa"/>';
+    out += tblBordersXml(o.borders || {});
+    out += '<w:tblLayout w:type="fixed"/>';
+    var m = o.cellMar || { top:60, bottom:60, left:90, right:90 };
+    out += '<w:tblCellMar>' + marEdges(m) + '</w:tblCellMar>';
+    out += '</w:tblPr><w:tblGrid>';
+    (o.grid || []).forEach(function(w){ out += '<w:gridCol w:w="' + w + '"/>'; });
+    out += '</w:tblGrid>';
+    (o.rows || []).forEach(function(r){
+      out += '<w:tr><w:trPr>';
+      if(r.cantSplit !== false) out += '<w:cantSplit/>';
+      if(r.height) out += '<w:trHeight w:val="' + r.height + '" w:hRule="atLeast"/>';
+      if(r.header) out += '<w:tblHeader/>';
+      out += '</w:trPr>';
+      (r.cells || []).forEach(function(c){ out += tcXml(c); });
+      out += '</w:tr>';
+    });
+    return out + '</w:tbl>';
+  }
+  function spacerPara(){
+    return para('<w:r><w:rPr><w:sz w:val="6"/><w:szCs w:val="6"/></w:rPr><w:t></w:t></w:r>', { spacing:{ before:0, after:0, line:120 } });
+  }
+
+  /* ── 서명/도장 이미지 (data URL → PNG/JPEG 바이트 + 크기) ── */
+  function dataUrlInfo(u){
+    var m = /^data:image\/(png|jpe?g);base64,([\s\S]+)$/i.exec(String(u || '').trim());
+    if(!m) return null;
+    var mime = m[1].toLowerCase(); if(mime === 'jpg') mime = 'jpeg';
+    var bin;
+    try { bin = atob(m[2].replace(/\s+/g, '')); } catch(e){ return null; }
+    var b = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    var w = 0, h = 0;
+    if(mime === 'png' && b.length > 24){
+      w = ((b[16] << 24) | (b[17] << 16) | (b[18] << 8) | b[19]) >>> 0;
+      h = ((b[20] << 24) | (b[21] << 16) | (b[22] << 8) | b[23]) >>> 0;
+    } else if(mime === 'jpeg'){
+      var i2 = 2;
+      while(i2 + 9 < b.length){
+        if(b[i2] !== 0xFF){ i2++; continue; }
+        var mk = b[i2 + 1];
+        if(mk >= 0xC0 && mk <= 0xCF && mk !== 0xC4 && mk !== 0xC8 && mk !== 0xCC){
+          h = (b[i2 + 5] << 8) | b[i2 + 6];
+          w = (b[i2 + 7] << 8) | b[i2 + 8];
+          break;
+        }
+        if(mk === 0xD8 || mk === 0xD9 || (mk >= 0xD0 && mk <= 0xD7)){ i2 += 2; continue; }
+        var len = (b[i2 + 2] << 8) | b[i2 + 3];
+        if(len < 2) break;
+        i2 += 2 + len;
+      }
+    }
+    if(!w || !h) return null;
+    return { ext: mime === 'png' ? 'png' : 'jpeg', bytes: b, w: w, h: h };
+  }
+  function drawingRun(relId, cx, cy, id, name){
+    return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+      + '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:effectExtent l="0" t="0" r="0" b="0"/>'
+      + '<wp:docPr id="' + id + '" name="' + xe(name) + '" descr="' + xe(name) + '"/>'
+      + '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+      + '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+      + '<pic:pic><pic:nvPicPr><pic:cNvPr id="' + id + '" name="' + xe(name) + '"/><pic:cNvPicPr/></pic:nvPicPr>'
+      + '<pic:blipFill><a:blip r:embed="' + relId + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+      + '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>'
+      + '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
+      + '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+  }
+
+  /* ── ZIP (STORE + CRC32) ─────────────────────────────────── */
+  var CRC_T = null;
+  function crc32(u8){
+    if(!CRC_T){
+      CRC_T = new Uint32Array(256);
+      for(var n = 0; n < 256; n++){
+        var c = n;
+        for(var k = 0; k < 8; k++) c = (c & 1) ? ((0xEDB88320 ^ (c >>> 1)) >>> 0) : (c >>> 1);
+        CRC_T[n] = c >>> 0;
+      }
+    }
+    var x = 0xFFFFFFFF;
+    for(var i = 0; i < u8.length; i++) x = CRC_T[(x ^ u8[i]) & 0xFF] ^ (x >>> 8);
+    return (x ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files){
+    var enc = new TextEncoder();
+    var d = new Date();
+    var dosTime = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((d.getSeconds() >> 1) & 31);
+    var dosDate = (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    var parts = [], central = [], offset = 0;
+    files.forEach(function(f){
+      var nameB = enc.encode(f.name);
+      var data = (f.data instanceof Uint8Array) ? f.data : enc.encode(String(f.data));
+      var crc = crc32(data), len = data.length;
+      var lh = new Uint8Array(30 + nameB.length);
+      var lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true); lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, len, true); lv.setUint32(22, len, true);
+      lv.setUint16(26, nameB.length, true); lv.setUint16(28, 0, true);
+      lh.set(nameB, 30);
+      parts.push(lh, data);
+      var ch = new Uint8Array(46 + nameB.length);
+      var cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, len, true); cv.setUint32(24, len, true);
+      cv.setUint16(28, nameB.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      ch.set(nameB, 46);
+      central.push(ch);
+      offset += lh.length + len;
+    });
+    var cdSize = central.reduce(function(a, b){ return a + b.length; }, 0);
+    var end = new Uint8Array(22);
+    var ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [end]), { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+
+  /* ── 본문 빌드 ───────────────────────────────────────────── */
+  function build(M, opt){
+    opt = opt || {};
+    var ganin = opt.ganin !== false;
+    var media = [];       // { name, ext, bytes }
+    var rels = [];        // { id, type, target }
+    var nextRel = 10;
+    var picId = 0;
+
+    function addImage(dataUrl, maxWmm, maxHmm, label){
+      var info = dataUrlInfo(dataUrl);
+      if(!info) return '';
+      var relId = 'rId' + (nextRel++);
+      var idx = media.length + 1;
+      var fname = 'image' + idx + '.' + info.ext;
+      media.push({ name: 'word/media/' + fname, ext: info.ext, bytes: info.bytes });
+      rels.push({ id: relId, type: 'image', target: 'media/' + fname });
+      var aspect = info.w / info.h;
+      var hmm = Math.min(maxHmm, maxWmm / aspect);
+      var wmm = hmm * aspect;
+      picId++;
+      return drawingRun(relId, Math.round(wmm * EMU_MM), Math.round(hmm * EMU_MM), picId, label || fname);
+    }
+
+    /* 당사자 표 */
+    function partiesTable(){
+      var all = M.partiesA.concat(M.partiesB);
+      var rows = all.map(function(p, i){
+        var leftParas = [];
+        leftParas.push(para(run(' ' + p.role + ' ', { sz: sz(8.3), bold: true, color: 'FFFFFF', shd: NAVY }),
+          { spacing:{ before: tw(2), after: 0, line: 240 } }));
+        if(p.tag){
+          leftParas.push(para(run(p.tag, { sz: sz(7.8), color: '6A7480' }),
+            { spacing:{ before: tw(2), after: 0, line: 240 } }));
+        }
+        var l1 = ['사업자등록번호 ' + p.reg];
+        if(p.corp) l1.push('법인등록번호 ' + p.corp);
+        if(p.addr) l1.push('본점 ' + p.addr);
+        l1.push('대표이사 ' + p.ceo);
+        var l2 = [];
+        if(p.mgr || p.contact) l2.push('담당자 ' + (p.mgr || '') + (p.contact ? ' (' + p.contact + ')' : ''));
+        if(p.agent) l2.push('법률대리인 ' + p.agent);
+        var rightParas = [];
+        rightParas.push(para(run(p.name, { sz: sz(11.4), bold: true, color: '111111' }),
+          { spacing:{ before: tw(2), after: 0, line: 240 } }));
+        rightParas.push(para(run(l1.join(' · '), { sz: sz(8.4), color: '4B5562' }),
+          { spacing:{ before: 0, after: 0, line: line(1.18) } }));
+        if(l2.length){
+          rightParas.push(para(run(l2.join(' · '), { sz: sz(8.4), color: '4B5562' }),
+            { spacing:{ before: 0, after: 0, line: line(1.18) } }));
+        }
+        var hasDot = i < all.length - 1;
+        var bd = hasDot ? { bottom:{ val:'dotted', sz:4, color:'A9B2BC' } } : null;
+        return { cells: [
+          { w: 1644, borders: bd, valign: 'top', paras: leftParas },
+          { w: 7994, borders: bd, valign: 'top', paras: rightParas }
+        ] };
+      });
+      return tableXml({
+        grid: [1644, 7994], totalTw: 0, cellMar: { top:60, bottom:60, left:0, right:0 },
+        borders: {}, rows: rows
+      });
+    }
+
+    /* 항 번호 + 본문 문단 (내어쓰기) */
+    function itemPara(ord, text){
+      return para(run(ord + ' ', { sz: sz(9.7), color: BODY }) + rich(text, { sz: sz(9.7), color: BODY }), {
+        jc: 'both', ind: { left: cm(0.54), hanging: cm(0.54) },
+        spacing: { before: 0, after: tw(2.2), line: line(1.48) }
+      });
+    }
+
+    /* 입금 계좌 박스 (1×1 표) */
+    function acctTable(ord, o){
+      var runs = run(ord + '   ', { sz: sz(9.3), bold: true, color: NAVY_T });
+      var parts = [['은행', o.bank], ['계좌번호', o.account], ['예금주', o.holder]];
+      parts.forEach(function(kv, i){
+        if(i) runs += run('   |   ', { sz: sz(9.3), color: 'A3ADB8' });
+        runs += run(kv[0] + ' ', { sz: sz(8.1), color: '6A7480' });
+        runs += run(kv[1], { sz: sz(9.3), bold: true, color: NAVY_T });
+      });
+      return tableXml({
+        grid: [9298], totalTw: 9298, ind: cm(0.54), cellMar: { top:70, bottom:70, left:120, right:120 },
+        borders: {},
+        rows: [ { cells: [ {
+          w: 9298, bg: 'F5F8FC',
+          borders: { top:{ sz:8, color:NAVY }, bottom:{ sz:8, color:NAVY }, left:{ sz:8, color:NAVY }, right:{ sz:8, color:NAVY } },
+          paras: [ para(runs, { spacing:{ before:0, after:0, line: line(1.2) } }) ]
+        } ] } ]
+      });
+    }
+
+    /* 데이터 표 (분할지급 · 지분 분담) 공용 */
+    function dataTable(cols, aligns, grid, rows){
+      var total = rows.length - 1;
+      var hdr = {
+        header: true,
+        cells: cols.map(function(c, i){
+          return { w: grid[i], bg: 'E8EDF4',
+            borders: { top:{ sz:12, color:NAVY }, bottom:{ sz:8, color:NAVY } },
+            valign: 'center',
+            paras: [ para(run(c, { sz: sz(8.75), bold: true, color: NAVY_T }), { jc:'center', spacing:{ before:0, after:0, line:110 } }) ] };
+        })
+      };
+      var bodyRows = [];
+      rows.forEach(function(r, ri){
+        var isTot = ri === total;
+        var cells = [];
+        r.forEach(function(c){
+          if(c.span){
+            cells.push({ w: grid[0] + grid[1], span: c.span, valign:'center',
+              borders: isTot ? { top:{ sz:8, color:NAVY }, bottom:{ sz:12, color:NAVY } } : null,
+              bg: isTot ? 'EFF3F8' : null,
+              paras: [ para(run(c.text, { sz: sz(8.75), bold: isTot, color: isTot ? NAVY_T : BODY }), { jc:'center', spacing:{ before:0, after:0, line: line(1.12) } }) ] });
+            return;
+          }
+          var acc = 0;
+          for(var k = 0; k < cells.length; k++){ acc += cells[k].span || 1; }
+          var colIdx = acc;
+          var al = aligns[colIdx] || 'l';
+          var jc = al === 'r' ? 'right' : (al === 'c' ? 'center' : 'left');
+          cells.push({ w: grid[colIdx], valign:'center',
+            borders: isTot ? { top:{ sz:8, color:NAVY }, bottom:{ sz:12, color:NAVY } } : null,
+            bg: isTot ? 'EFF3F8' : null,
+            paras: [ para(run(c.text, { sz: sz(8.75), bold: isTot, color: isTot ? NAVY_T : BODY }), { jc: jc, spacing:{ before:0, after:0, line: line(1.12) } }) ] });
+        });
+        bodyRows.push({ cells: cells });
+      });
+      return tableXml({
+        grid: grid,
+        totalTw: grid.reduce(function(a, b){ return a + b; }, 0),
+        cellMar: { top:55, bottom:55, left:90, right:90 },
+        borders: { top:{ sz:12, color:NAVY }, bottom:{ sz:12, color:NAVY }, insideH:{ sz:5, color:'BCC5CF' } },
+        rows: [hdr].concat(bodyRows)
+      });
+    }
+
+    function scheduleTable(o){
+      var rows = (o.rows && o.rows.length) ? o.rows : [{ no:'1차', date:'○년 ○월 ○일', amount:0, memo:'' }];
+      var grid = [cm(2.2), cm(4.6), cm(3.4), cm(6.8)];
+      var out = rows.map(function(r){
+        return [ { text: r.no }, { text: r.date }, { text: fmtNum(r.amount) }, { text: r.memo || '' } ];
+      });
+      out.push([ { text:'합계', span:2 }, { text: fmtNum(o.total) }, { text:'' } ]);
+      return dataTable(['차수', '지급일', '금액(원)', '비고'], ['c', 'c', 'r', 'l'], grid, out);
+    }
+
+    function shareTable(o){
+      var grid = [cm(3.7), cm(4.4), cm(2.9), cm(6.0)];
+      var out = (o.rows || []).map(function(r){
+        return [ { text: r.role }, { text: r.kind || '' }, { text: r.pctTxt }, { text: fmtNum(r.amount) } ];
+      });
+      out.push([ { text:'합계', span:2 }, { text: fmtPct(o.sumPct) }, { text: fmtNum(o.total) } ]);
+      return dataTable(['당사자', '구분', '지분율', o.colTitle || '금액(원)'], ['c', 'c', 'c', 'r'], grid, out);
+    }
+
+    /* 서명 · 날인 표 */
+    function sigTable(){
+      var sigs = M.sigList || [M.sigA, M.sigB];
+      var n = sigs.length;
+      var rows = Math.max(2, Math.ceil(n / 2));
+      var totalCells = rows * 2;
+      var hintAt = (n < totalCells) ? (totalCells - 1) : -1;
+      var colW = 4819;
+      var grid = [colW, colW];
+      var cellIdx = 0;
+      var outRows = [];
+      for(var r = 0; r < rows; r++){
+        var cells = [];
+        for(var c = 0; c < 2; c++){
+          var idx = cellIdx++;
+          if(idx < n){
+            cells.push(sigCell(sigs[idx], colW));
+          } else if(idx === hintAt){
+            cells.push(hintCell(colW));
+          } else {
+            cells.push({ w: colW });
+          }
+        }
+        outRows.push({ height: cm(6.7), cells: cells });
+      }
+      var xml = tableXml({
+        grid: grid, totalTw: colW * 2, cellMar: { top:150, bottom:130, left:130, right:130 },
+        borders: {}, rows: outRows
+      });
+      /* 8개사처럼 자리가 없으면 간인 안내를 표 아래 별도 박스로 */
+      if(hintAt === -1 && n >= 4){
+        xml += para(undefined, { spacing:{ before:0, after:0, line:120 } });
+        xml += tableXml({
+          grid: [cm(10.4)], totalTw: cm(10.4), cellMar: { top:110, bottom:110, left:150, right:150 },
+          borders: {},
+          rows: [ { cells: [ hintCell(cm(10.4), true) ] } ]
+        });
+      }
+      return xml;
+    }
+    function sigCell(s, w){
+      var paras = [];
+      var badgeRuns = run(' ' + s.role + ' ', { sz: sz(8.3), bold: true, color:'FFFFFF', shd: NAVY });
+      if(s.isJoint && s.tag) badgeRuns += run('  ' + s.tag, { sz: sz(7.8), color:'4B5563' });
+      paras.push(para(badgeRuns, { spacing:{ before:0, after: tw(5), line:240 } }));
+      paras.push(para(run(s.name, { sz: sz(13.2), bold: true, color:'111111' }), { spacing:{ before:0, after: tw(4), line: line(1.1) } }));
+      paras.push(para(run('대표이사 ' + s.ceo + ' (서명 또는 날인)', { sz: sz(9.5), color:'222222' }), { spacing:{ before:0, after: tw(6), line: line(1.15) } }));
+      var imgRuns = '';
+      if(s.sig) imgRuns += addImage(s.sig, 38, 15, s.role + ' 서명');
+      if(s.stamp) imgRuns += run(' ', { sz: sz(9) }) + addImage(s.stamp, 17, 17, s.role + ' 도장');
+      if(imgRuns){
+        paras.push(para(imgRuns, { jc:'right', spacing:{ before:0, after: tw(2), line:240 } }));
+      }
+      paras.push(para(run('서명 · 날인', { sz: sz(6.6), color:'8B95A1' }), {
+        jc:'right', pBdr: pBdrXml({ bottom:{ val:'dotted', sz:9, color:'6A7582', space:2 } }),
+        spacing:{ before: tw(6), after: tw(4), line:240 }
+      }));
+      if(s.addr){
+        paras.push(para(run(s.addr, { sz: sz(7.9), color:'5A6471' }), { spacing:{ before: tw(2), after:0, line: line(1.15) } }));
+      }
+      return { w: w, valign:'top',
+        borders: { top:{ sz:9, color:NAVY }, bottom:{ sz:9, color:NAVY }, left:{ sz:9, color:NAVY }, right:{ sz:9, color:NAVY } },
+        paras: paras };
+    }
+    function hintCell(w, wide){
+      var paras = [];
+      paras.push(para(run('간인(割印) 안내', { sz: sz(9.2), bold: true, color: NAVY }), { spacing:{ before:0, after: tw(5), line: line(1.1) } }));
+      var bullets = [];
+      var note = String(M.note || '').replace(/^※\s*/, '');
+      if(note) bullets.push(note);
+      if(ganin) bullets.push('각 사는 대표이사 기명·날인 후 본문 각 장의 좌우 간인 가이드 위치에 간인(割印)을 날인합니다.');
+      bullets.forEach(function(b){
+        paras.push(para(run('• ' + b, { sz: sz(8.3), color:'48525F' }), {
+          ind: { left: cm(0.35), hanging: cm(0.35) },
+          spacing:{ before:0, after: tw(3), line: line(1.3) }
+        }));
+      });
+      return { w: w, valign:'top', bg: 'F7F9FB',
+        borders: { top:{ val:'dashed', sz:6, color:'96A1AD' }, bottom:{ val:'dashed', sz:6, color:'96A1AD' }, left:{ val:'dashed', sz:6, color:'96A1AD' }, right:{ val:'dashed', sz:6, color:'96A1AD' } },
+        paras: paras };
+    }
+
+    /* ── 문서 본문 조립 ── */
+    var body = [];
+    body.push(para(run('합 의 서', { sz: sz(30), bold: true, color:'111111', spacing: 15 }), { jc:'center', spacing:{ before: tw(4), after: tw(4), line: 240 } }));
+    body.push(para(run(M.typeTitle, { sz: sz(10.2), color:'5A626C', spacing: 1.2 }), { jc:'center', spacing:{ before:0, after: tw(10), line: 240 } }));
+    body.push(para(undefined, { pBdr: pBdrXml({ bottom:{ sz:12, color:NAVY, space:1 } }), spacing:{ before:0, after: tw(2), line: 240 } }));
+
+    body.push(partiesTable());
+    body.push(para(undefined, { pBdr: pBdrXml({ bottom:{ sz:9, color:NAVY, space:1 } }), spacing:{ before:0, after: tw(6), line: 240 } }));
+
+    body.push(para(run(M.preamble, { sz: sz(9.7), color: BODY }), { jc:'both', spacing:{ before: tw(4), after: tw(3), line: line(1.6) } }));
+
+    M.arts.forEach(function(a, i){
+      body.push(para(run('제' + (i + 1) + '조 (' + a.title + ')', { sz: sz(10.5), bold: true, color: NAVY_T }), {
+        keepNext: true, pBdr: pBdrXml({ left:{ sz:18, color:NAVY, space:5 } }),
+        ind: { left: cm(0.1) }, spacing:{ before: tw(8), after: tw(2.2), line: line(1.25) }
+      }));
+      a.items.forEach(function(o, idx){
+        var ord = ordMark(idx);
+        if(o && typeof o === 'object' && o.type === 'acct'){
+          body.push(acctTable(ord, o));
+          body.push(spacerPara());
+        } else if(o && typeof o === 'object' && o.type === 'schedule'){
+          body.push(itemPara(ord, o.lead));
+          body.push(scheduleTable(o));
+          body.push(spacerPara());
+        } else if(o && typeof o === 'object' && o.type === 'share'){
+          body.push(itemPara(ord, o.lead));
+          body.push(shareTable(o));
+          body.push(para(run(o.note || '', { sz: sz(8.35), color: GRAY }), {
+            jc:'both', ind: { left: cm(0.54) }, spacing:{ before:0, after: tw(1.6), line: line(1.22) }
+          }));
+          body.push(spacerPara());
+        } else {
+          body.push(itemPara(ord, String(o)));
+        }
+      });
+    });
+
+    body.push(para(run(M.closing, { sz: sz(9.7), color: BODY }), {
+      jc:'center', keepNext: true, ind: { left: cm(0.6), right: cm(0.6) },
+      spacing:{ before: tw(14), after: tw(14), line: line(1.6) }
+    }));
+    var dateTxt = String(M.dateStr || '').replace(/ {2,}/g, function(m){ return new Array(m.length + 1).join('\u00A0'); });
+    body.push(para(run(dateTxt, { sz: sz(12.6), bold: true, color:'111111', spacing: 1.0 }), { jc:'center', spacing:{ before:0, after:0, line: line(1.2) } }));
+
+    /* 서명·날인 페이지 */
+    body.push(para('<w:r><w:rPr><w:sz w:val="4"/><w:szCs w:val="4"/></w:rPr><w:t></w:t></w:r>', {
+      pageBreakBefore: true, spacing:{ before:0, after:0, line:240 }
+    }));
+    body.push(para(run('서 명 · 날 인', { sz: sz(12.5), bold: true, color: NAVY_T, spacing: 3.0 }), {
+      keepNext: true, pBdr: pBdrXml({ bottom:{ sz:13, color:NAVY, space:4 } }),
+      spacing:{ before: tw(4), after: tw(8), line: line(1.2) }
+    }));
+    body.push(sigTable());
+
+    /* 첨부서류 체크란 · 면책 · 안내 */
+    if(M.attachNames && M.attachNames.length){
+      body.push(para(run('첨 부 서 류', { sz: sz(10.8), bold: true, color: NAVY_T, spacing: 0.8 }), {
+        keepNext: true, pBdr: pBdrXml({ top:{ sz:11, color:NAVY, space:6 } }),
+        spacing:{ before: tw(14), after: tw(5), line: 240 }
+      }));
+      body.push(para(run(M.attachNames.map(function(nm){ return '□ ' + nm; }).join('      '), { sz: sz(9.5), color: BODY }), {
+        spacing:{ before:0, after: tw(4), line: line(1.35) }
+      }));
+    }
+    if(M.disclaimer){
+      body.push(para(run(M.disclaimer, { sz: sz(8.2), color: GRAY }), { spacing:{ before:0, after: tw(2), line: line(1.25) } }));
+    }
+    if(M.note){
+      body.push(para(run(M.note, { sz: sz(8.2), color: GRAY }), { spacing:{ before:0, after:0, line: line(1.25) } }));
+    }
+
+    /* ── 머리글(좌우 간인) · 꼬리글(제목 + 쪽/전체쪽) ── */
+    var hdrRuns = ganin
+      ? run('간인 ▏', { sz: sz(6.8), color:'9AA3AD' }) + run('\t▏ 간인', { sz: sz(6.8), color:'9AA3AD' })
+      : '';
+    var headerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+      + para(hdrRuns, { tabs:'<w:tab w:val="right" w:pos="9638"/>', spacing:{ before:0, after:0, line:240 } })
+      + '</w:hdr>';
+    var footLeft = footerLabel(M);
+    var fieldRun = function(instr, cached){
+      var rp = rPr({ sz: sz(7.2), color:'707880' });
+      return '<w:r>' + rp + '<w:fldChar w:fldCharType="begin"/></w:r>'
+        + '<w:r>' + rp + '<w:instrText xml:space="preserve"> ' + instr + ' </w:instrText></w:r>'
+        + '<w:r>' + rp + '<w:fldChar w:fldCharType="separate"/></w:r>'
+        + '<w:r>' + rp + '<w:t>' + cached + '</w:t></w:r>'
+        + '<w:r>' + rp + '<w:fldChar w:fldCharType="end"/></w:r>';
+    };
+    var footerRuns = run(footLeft, { sz: sz(7.2), color:'707880' }) + run('\t', { sz: sz(7.2), color:'707880' })
+      + fieldRun('PAGE', '1') + run(' / ', { sz: sz(7.2), color:'707880' }) + fieldRun('SECTIONPAGES', '1');
+    var footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+      + para(footerRuns, { tabs:'<w:tab w:val="right" w:pos="9638"/>', spacing:{ before:0, after:0, line:240 } })
+      + '</w:ftr>';
+
+    var sectPr = '<w:sectPr>'
+      + '<w:headerReference w:type="default" r:id="rId3"/><w:footerReference w:type="default" r:id="rId4"/>'
+      + '<w:pgSz w:w="11906" w:h="16838"/>'
+      + '<w:pgMar w:top="1020" w:right="1134" w:bottom="1020" w:left="1134" w:header="482" w:footer="454" w:gutter="0"/>'
+      + '<w:cols w:space="720"/><w:docGrid w:linePitch="360"/></w:sectPr>';
+
+    var docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+      + ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+      + ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
+      + ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+      + ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+      + '<w:body>' + body.join('') + sectPr + '</w:body></w:document>';
+
+    /* ── 패키지 조립 ── */
+    var hasPng = media.some(function(m){ return m.ext === 'png'; });
+    var hasJpeg = media.some(function(m){ return m.ext === 'jpeg'; });
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+      + '<Default Extension="xml" ContentType="application/xml"/>'
+      + (hasPng ? '<Default Extension="png" ContentType="image/png"/>' : '')
+      + (hasJpeg ? '<Default Extension="jpeg" ContentType="image/jpeg"/>' : '')
+      + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+      + '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+      + '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>'
+      + '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>'
+      + '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>'
+      + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+      + '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
+      + '</Types>';
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+      + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
+      + '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>'
+      + '</Relationships>';
+    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+      + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>'
+      + '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>'
+      + '<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>'
+      + rels.map(function(r){
+          return '<Relationship Id="' + r.id + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/' + r.type + '" Target="' + r.target + '"/>';
+        }).join('')
+      + '</Relationships>';
+    var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+      + '<w:docDefaults><w:rPrDefault><w:rPr>'
+      + '<w:rFonts w:ascii="Malgun Gothic" w:hAnsi="Malgun Gothic" w:eastAsia="맑은 고딕" w:cs="Malgun Gothic"/>'
+      + '<w:color w:val="1B1F24"/><w:sz w:val="19"/><w:szCs w:val="19"/>'
+      + '<w:lang w:val="ko-KR" w:eastAsia="ko-KR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>'
+      + '<w:pPrDefault><w:pPr><w:widowControl/><w:spacing w:before="0" w:after="0" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
+      + '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/>'
+      + '<w:pPr><w:widowControl/><w:spacing w:before="0" w:after="0" w:line="300" w:lineRule="auto"/></w:pPr>'
+      + '<w:rPr><w:rFonts w:ascii="Malgun Gothic" w:hAnsi="Malgun Gothic" w:eastAsia="맑은 고딕" w:cs="Malgun Gothic"/><w:color w:val="1B1F24"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:style>'
+      + '<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/>'
+      + '<w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>'
+      + '</w:styles>';
+    var settingsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+      + '<w:zoom w:percent="100"/><w:defaultTabStop w:val="720"/><w:characterSpacingControl w:val="doNotCompress"/>'
+      + '<w:compat><w:useFELayout/><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat>'
+      + '<w:themeFontLang w:val="en-US" w:eastAsia="ko-KR"/><w:decimalSymbol w:val="."/><w:listSeparator w:val=","/></w:settings>';
+    var nowIso = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    var titleDoc = '합 의 서 — ' + M.partiesA[0].name + ' ↔ ' + M.partiesB[0].name + (M.jointAll ? ' (' + M.nParties + '개사)' : '');
+    var coreXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+      + '<dc:title>' + xe(titleDoc) + '</dc:title><dc:subject>' + xe(M.typeTitle) + '</dc:subject>'
+      + '<dc:creator>' + xe(M.partiesA.concat(M.partiesB).map(function(p){ return p.name; }).join(' · ')) + '</dc:creator>'
+      + '<cp:keywords>' + xe('합 의 서; ' + M.partiesA.concat(M.partiesB).map(function(p){ return p.name; }).join('; ')) + '</cp:keywords>'
+      + '<cp:lastModifiedBy/><cp:revision>1</cp:revision>'
+      + '<dcterms:created xsi:type="dcterms:W3CDTF">' + nowIso + '</dcterms:created>'
+      + '<dcterms:modified xsi:type="dcterms:W3CDTF">' + nowIso + '</dcterms:modified></cp:coreProperties>';
+    var appXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
+      + '<Template>Normal.dotm</Template><TotalTime>0</TotalTime><Pages>1</Pages><Words>0</Words><Characters>0</Characters>'
+      + '<Application>합의서_츄즈잇</Application><DocSecurity>0</DocSecurity><Lines>0</Lines><Paragraphs>0</Paragraphs><ScaleCrop>false</ScaleCrop>'
+      + '<Company></Company><LinksUpToDate>false</LinksUpToDate><CharactersWithSpaces>0</CharactersWithSpaces><SharedDoc>false</SharedDoc>'
+      + '<HyperlinksChanged>false</HyperlinksChanged><AppVersion>16.0000</AppVersion></Properties>';
+
+    var files = [
+      { name: '[Content_Types].xml', data: ct },
+      { name: '_rels/.rels', data: rootRels },
+      { name: 'docProps/core.xml', data: coreXml },
+      { name: 'docProps/app.xml', data: appXml },
+      { name: 'word/document.xml', data: docXml },
+      { name: 'word/_rels/document.xml.rels', data: docRels },
+      { name: 'word/styles.xml', data: stylesXml },
+      { name: 'word/settings.xml', data: settingsXml },
+      { name: 'word/header1.xml', data: headerXml },
+      { name: 'word/footer1.xml', data: footerXml }
+    ].concat(media.map(function(m){ return { name: m.name, data: m.bytes }; }));
+
+    var blob = zipStore(files);
+    return { blob: blob, files: files, media: media };
+  }
+
+  function footerLabel(M){
+    if(M.jointAll) return '합의서 · ' + M.partiesA[0].name + ' 외 ' + (M.nParties - 1) + '개사';
+    return '합의서 · ' + M.partiesA[0].name + ' ↔ ' + M.partiesB[0].name;
+  }
+
+  return { build: build, zipStore: zipStore, crc32: crc32 };
+})();
+
 function exportDoc(){
-  var docCss = $('#docStyle').textContent;
-  var Mdoc = buildModel();
-  var inner = modelToHTML(Mdoc);
-  var roleW = Mdoc.joint ? '24mm' : '11mm';
-  var plW = Mdoc.joint ? '84%' : '88%';
-  var extra = '.doc .it{display:block}.doc .it .ord{display:inline;margin-right:1mm}.doc .it .tx{display:inline}.doc .doc-party{display:block}.doc .doc-role{display:inline-block;width:' + roleW + ';vertical-align:top}.doc .doc-role-sub{display:block}.doc .doc-pl{display:inline-block;width:' + plW + ';vertical-align:top}.doc .sig-role-line{display:block}.sig-tbl{border-collapse:separate}.doc-preamble{text-align:left}';
-  var html = '\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>합의서</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page WordSection1{size:210mm 297mm;margin:16mm 17mm 15mm 17mm} div.WordSection1{page:WordSection1} html,body{margin:0;padding:0;background:#fff;color:#111827} body{font-family:"Batang","바탕",serif} .doc{width:auto;margin:0;padding:0} ' + docCss + ' ' + extra + '</style></head><body><div class="WordSection1"><div class="doc">' + inner + '</div></div></body></html>';
-  download(fileBase() + '.doc', html, 'application/msword;charset=utf-8');
-  toast('Word(.doc) 파일로 내보냈습니다 — 한글·MS워드에서 열 수 있습니다');
+  try {
+    var Mdoc = buildModel();
+    var ganin = !!(state.opts && state.opts.printGanin);
+    var res = DX.build(Mdoc, { ganin: ganin });
+    download(fileBase() + '.docx', res.blob, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    var nImg = res.media ? res.media.length : 0;
+    toast('Word(.docx) 파일로 내보냈습니다' + (nImg ? ' — 서명·도장 이미지 ' + nImg + '개 포함' : '') + ' · MS워드·한글에서 열 수 있습니다');
+  } catch(e){
+    toast('Word(.docx) 파일을 만들지 못했습니다 — HTML 사본이나 인쇄로 저장해 주세요');
+  }
 }
 function exportHtml(){
   var docCss = $('#docStyle').textContent;
@@ -2842,14 +3554,14 @@ function doPrint(){
   if(MODE === 'mini'){
     openModal({
       title:'미니앱 안에서는 인쇄 창이 열리지 않아요',
-      bodyHtml:'<p>인쇄·PDF 저장은 <b>PC용 오프라인 HTML(합의서_츄즈잇.html)</b>이나 설치형 PWA(크롬)에서 사용해 주세요.</p><p>지금은 <b>Word(.doc) · HTML 사본 · TXT 초안 · JSON 백업</b>으로 내보낼 수 있고, 내보낸 HTML 사본을 PC 브라우저에서 열면 그대로 인쇄·PDF 저장이 됩니다.</p>',
+      bodyHtml:'<p>인쇄·PDF 저장은 <b>PC용 오프라인 HTML(합의서_츄즈잇.html)</b>이나 설치형 PWA(크롬)에서 사용해 주세요.</p><p>지금은 <b>Word(.docx) · HTML 사본 · TXT 초안 · JSON 백업</b>으로 내보낼 수 있고, 내보낸 HTML 사본을 PC 브라우저에서 열면 그대로 인쇄·PDF 저장이 됩니다.</p>',
       buttons:[ { id:'close', label:'닫기', cls:'' }, { id:'html', label:'HTML 사본 내보내기', cls:'primary' } ]
     }).then(function(r){ if(r.id === 'html') exportHtml(); });
     return;
   }
   try { window.print(); }
   catch(e){
-    openModal({ title:'인쇄 창을 열 수 없습니다', bodyHtml:'<p>HTML 사본이나 Word(.doc) 파일로 내보내 다른 프로그램에서 인쇄해 주세요.</p>', buttons:[ { id:'close', label:'닫기', cls:'primary' } ] });
+    openModal({ title:'인쇄 창을 열 수 없습니다', bodyHtml:'<p>HTML 사본이나 Word(.docx) 파일로 내보내 다른 프로그램에서 인쇄해 주세요.</p>', buttons:[ { id:'close', label:'닫기', cls:'primary' } ] });
   }
 }
 
@@ -3071,6 +3783,7 @@ window.__SA__ = {
   buildModel: buildModel,
   buildText: function(){ return modelToText(buildModel()); },
   buildHtml: function(){ return modelToHTML(buildModel()); },
+  buildDocx: function(opts){ return DX.build(buildModel(), opts || { ganin: !!(state.opts && state.opts.printGanin) }); },
   fitPaper: fitPaper,
   mode: MODE,
   allocateShares: allocateShares,
