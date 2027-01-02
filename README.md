@@ -43,7 +43,7 @@
 | `index.html` | 앱 본체 (단일 HTML, 외부 라이브러리 0개) |
 | `manifest.json` | PWA 매니페스트 |
 | `sw.js` | 서비스 워커 (같은 출처 파일: 네트워크 우선 → 오프라인 캐시 폴백) |
-| `icon-192.png` · `icon-512.png` · `apple-touch-icon.png` | 앱 아이콘 (옵시디언 네이비 + 블루 카드 + 합의서 문서·붉은 인장) |
+| `icon-192.png` · `icon-512.png` · `apple-touch-icon.png` | 앱 아이콘 (옵시디언 네이비 #0F1628 풀블리드 + 합의서 문서·붉은 인장) |
 | `.nojekyll` | GitHub Pages Jekyll 처리 건너뛰기 |
 | `README.md` | 이 문서 |
 

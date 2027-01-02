@@ -1,4 +1,4 @@
-const CACHE_NAME = 'settlement-agreement-pwa-v5';
+const CACHE_NAME = 'settlement-agreement-pwa-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,9 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png'
+  ,'./icon-192.png?v=20270102'
+  ,'./icon-512.png?v=20270102'
+  ,'./apple-touch-icon.png?v=20270102'
 ];
 
 self.addEventListener('install', (event) => {
